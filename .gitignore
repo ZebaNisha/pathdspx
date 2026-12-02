@@ -1,0 +1,8 @@
+data/raw/*.zip
+data/raw/*.txt
+dataset/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/runs*.csv
+results/preds/*.parquet

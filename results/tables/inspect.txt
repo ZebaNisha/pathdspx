@@ -1,0 +1,15 @@
+Shape: (37732, 1034)
+Dtypes summary: {'float64': 776, 'int64': 256, 'str': 2}
+First 3 columns: ['drug', 'cell', 'CHEM_mBit_0']
+Last column: resp
+Distinct drug: 144
+Distinct cell: 319
+Target stats (resp): min=-4.07363, max=3.73865, mean=-1.06216, std=1.20381
+Feature columns count: 1031
+Descriptive feature names (not feature_<digits>): True
+Sample 20 feature names (seed=11): ['CNV_PID_VEGF_VEGFR_PATHWAY', 'CNV_PID_EPHA_FWDPATHWAY', 'CNV_PID_FOXO_PATHWAY', 'TARGETnNEIGHBOR_PID_SYNDECAN_1_PATHWAY', 'TARGETnNEIGHBOR_PID_IL6_7_PATHWAY', 'CNV_PID_RETINOIC_ACID_PATHWAY', 'TARGETnNEIGHBOR_PID_PDGFRB_PATHWAY', 'CHEM_mBit_192', 'CNV_PID_ERB_GENOMIC_PATHWAY', 'EXP_PID_TCPTP_PATHWAY', 'TARGETnNEIGHBOR_PID_PTP1B_PATHWAY', 'CHEM_mBit_185', 'CHEM_mBit_85', 'MUT_PID_TAP63_PATHWAY', 'CNV_PID_THROMBIN_PAR4_PATHWAY', 'TARGETnNEIGHBOR_PID_CIRCADIAN_PATHWAY', 'CHEM_mBit_30', 'CHEM_mBit_129', 'CHEM_mBit_121', 'CHEM_mBit_73']
+Total NaNs: 0
+Total infinities: 0
+Duplicated (drug, cell) pairs: 0
+Rows per drug: min=8, median=295.00, max=319
+Rows per cell: min=20, median=126.00, max=142

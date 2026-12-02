@@ -1,0 +1,4 @@
+Morgan Soft Check vs. table CHEM_ (256 bits) on 144 ok drugs:
+  radius=1: exact_match=0/144 (0.0000), mean_tanimoto=0.4714
+  radius=2: exact_match=0/144 (0.0000), mean_tanimoto=0.7471
+  radius=3: exact_match=141/144 (0.9792), mean_tanimoto=0.9896
