@@ -56,9 +56,9 @@ def fit_and_apply_scaler(
     x_val: np.ndarray,
     x_test: np.ndarray,
     std_eps: float,
-    clip_val: float,
+    clip_val: float | None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Fit z-score scaler on fit rows only, zero constant columns, and clip."""
+    """Fit z-score scaler on fit rows only, zero constant columns, and optionally clip."""
     mean = x_fit.mean(axis=0)
     std = x_fit.std(axis=0, ddof=0)
     low_std = std < std_eps
@@ -68,7 +68,9 @@ def fit_and_apply_scaler(
         scaled = (arr - mean) / safe_std
         if np.any(low_std):
             scaled[:, low_std] = 0.0
-        return np.clip(scaled, -clip_val, clip_val).astype(np.float32)
+        if clip_val is not None:
+            scaled = np.clip(scaled, -clip_val, clip_val)
+        return scaled.astype(np.float32)
 
     return _transform(x_fit), _transform(x_val), _transform(x_test)
 
@@ -303,12 +305,14 @@ def train_one(
         df, test_row_ids, blocks, drug_col, cell_col, y_col, config_name, drug_features
     )
 
+    raw_clip = cfg["scaler_clip"]
+    clip_val = None if raw_clip is None else float(raw_clip)
     x_fit, x_val, x_test = fit_and_apply_scaler(
         x_fit_raw,
         x_val_raw,
         x_test_raw,
         std_eps=float(cfg["scaler_std_eps"]),
-        clip_val=float(cfg["scaler_clip"]),
+        clip_val=clip_val,
     )
 
     y_fit = df.iloc[fit_row_ids][y_col].to_numpy(dtype=np.float32)

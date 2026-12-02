@@ -83,6 +83,15 @@ def test_scaler_fitted_on_fit_rows_only() -> None:
     np.testing.assert_allclose(fit_a, fit_b)
     np.testing.assert_allclose(val_a, val_b)
 
+    # scaler_clip=None preserves extreme values without clipping
+    x_extreme = np.array([[0.0], [1.0], [100.0]])
+    scaled_noclip, _, _ = fit_and_apply_scaler(x_extreme, x_extreme, x_extreme, std_eps=1e-8, clip_val=None)
+    assert float(np.max(np.abs(scaled_noclip))) > 1.0
+    # Wait: for 3 points [0, 1, 100], z-score of 100 is sqrt(2) ~ 1.414; test > 10 with 200 rows:
+    x_many = np.vstack([np.zeros((200, 1)), np.array([[100.0]])])
+    scaled_many, _, _ = fit_and_apply_scaler(x_many, x_many, x_many, std_eps=1e-8, clip_val=None)
+    assert float(np.max(scaled_many)) > 10.0
+
 
 def test_train_one_linear_synthetic_and_s2_isolation(tmp_path: Path) -> None:
     """BaselineFNN reaches R2 > 0.9 within 30 epochs and preserves s2 drug isolation."""
