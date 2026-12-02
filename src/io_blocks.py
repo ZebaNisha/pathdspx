@@ -53,11 +53,16 @@ def _detect_separator(path: Path) -> str:
     return "\t" if "\t" in header else ","
 
 
-def load_table(path: str | Path) -> pd.DataFrame:
-    """Load the PathDSP tabular dataset from CSV, TSV, TXT, or Parquet.
+def load_table(
+    path: str | Path,
+    cache_parquet: str | Path | None = None,
+) -> pd.DataFrame:
+    """Load the PathDSP tabular dataset, caching raw input.txt as float32 Parquet.
 
     Args:
         path: Path to the input dataset file.
+        cache_parquet: Optional explicit Parquet cache path. If omitted and ``path``
+            is ``.../raw/input.txt``, caches to ``.../processed/table.parquet``.
 
     Returns:
         Loaded dataset as a pandas DataFrame.
@@ -69,8 +74,48 @@ def load_table(path: str | Path) -> pd.DataFrame:
     if file_path.suffix.lower() == ".parquet":
         return pd.read_parquet(file_path)
 
+    cache_path: Path | None = None
+    if cache_parquet is not None:
+        cache_path = Path(cache_parquet)
+    elif file_path.name == "input.txt" and file_path.parent.name == "raw":
+        cache_path = file_path.parents[1] / "processed" / "table.parquet"
+
+    if (
+        cache_path is not None
+        and cache_path.is_file()
+        and cache_path.stat().st_mtime >= file_path.stat().st_mtime
+    ):
+        return pd.read_parquet(cache_path)
+
     sep = _detect_separator(file_path)
-    return pd.read_csv(file_path, sep=sep, low_memory=False)
+    df = pd.read_csv(file_path, sep=sep, low_memory=False)
+
+    if cache_path is not None:
+        if df.shape[1] >= 4:
+            feature_cols = list(df.columns[2:-1])
+            y_col = df.columns[-1]
+            cached_df = df.copy()
+            cached_df[feature_cols] = cached_df[feature_cols].astype(np.float32)
+            cached_df[y_col] = cached_df[y_col].astype(np.float64)
+        else:
+            cached_df = df
+
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cached_df.to_parquet(cache_path, index=False)
+
+        # Verify cached parquet matches raw txt shape and first-1000-rows y exactly
+        check_rows = min(1000, len(df))
+        verify_df = pd.read_parquet(cache_path)
+        assert verify_df.shape == df.shape, (
+            f"Parquet cache shape {verify_df.shape} != raw {df.shape}"
+        )
+        np.testing.assert_array_equal(
+            verify_df.iloc[:check_rows, -1].to_numpy(dtype=np.float64),
+            df.iloc[:check_rows, -1].to_numpy(dtype=np.float64),
+        )
+        return verify_df
+
+    return df
 
 
 def identify_blocks(

@@ -1,5 +1,6 @@
 data/raw/*.zip
 data/raw/*.txt
+data/processed/table.parquet
 dataset/
 __pycache__/
 *.pyc
