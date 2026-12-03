@@ -63,7 +63,7 @@ def run_experiments(
     proc_dir = Path(cfg["paths"]["processed"])
     results_dir = Path(cfg["paths"]["results"])
 
-    need_drug_feats = any(c in ("C1", "C3") for c in configs)
+    need_drug_feats = any(c in ("C1", "C1a", "C1b", "C3") for c in configs)
     tables: dict[str, Any] = {
         "df": load_table(raw_dir / "input.txt"),
         "blocks": json.loads((proc_dir / "blocks.json").read_text(encoding="utf-8")),
@@ -71,6 +71,9 @@ def run_experiments(
     }
     if need_drug_feats:
         tables["drug_features"] = pd.read_parquet(proc_dir / "drug_features.parquet")
+    scaf_path = proc_dir / "drug_scaffolds.json"
+    if "s4" in protocols and scaf_path.is_file():
+        tables["drug_scaffolds"] = json.loads(scaf_path.read_text(encoding="utf-8"))
 
     runs_filename = f"runs_{tag}.csv" if tag else "runs.csv"
     completed = _load_completed_runs(results_dir / runs_filename)
@@ -114,8 +117,8 @@ def run_experiments(
 def main() -> None:
     """CLI entry point for running PathDSP-X experiments."""
     parser = argparse.ArgumentParser(description="Run PathDSP-X experiments.")
-    parser.add_argument("--configs", nargs="+", required=True, help="Configs (C0 C1 C2 C3).")
-    parser.add_argument("--protocols", nargs="+", required=True, help="Protocols (s1 s2 s3).")
+    parser.add_argument("--configs", nargs="+", required=True, help="Configs (C0 C1 C1a C1b C2 C3).")
+    parser.add_argument("--protocols", nargs="+", required=True, help="Protocols (s1 s2 s3 s4).")
     parser.add_argument("--seeds", nargs="+", type=int, required=True, help="Seeds (e.g. 11).")
     parser.add_argument("--folds", nargs="*", type=int, default=None, help="Optional fold subset.")
     parser.add_argument("--max_epochs", type=int, default=None, help="Optional max_epochs override.")

@@ -7,3 +7,4 @@ __pycache__/
 .pytest_cache/
 results/runs*.csv
 results/preds/*.parquet
+results/pathdsp_results*

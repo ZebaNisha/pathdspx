@@ -157,7 +157,7 @@ def test_train_one_configs_c1_c2_c3_and_tag(tmp_path: Path) -> None:
     df, blocks, splits_df, drug_features = _make_synthetic_dataset(seed=11)
     tables = {"df": df, "blocks": blocks, "splits": splits_df, "drug_features": drug_features}
 
-    for config_name in ("C1", "C2", "C3"):
+    for config_name in ("C1", "C1a", "C1b", "C2", "C3"):
         metrics, pred_df = train_one(
             config_name=config_name,
             protocol="s2",
@@ -172,3 +172,26 @@ def test_train_one_configs_c1_c2_c3_and_tag(tmp_path: Path) -> None:
         assert (tmp_path / "results" / "preds" / f"{config_name}_s2_11_smoke.parquet").is_file()
         assert not pred_df.empty
     assert (tmp_path / "results" / "runs_smoke.csv").is_file()
+
+
+def test_c1a_and_c1b_feature_assembly_dims() -> None:
+    """Verify C1a uses chem+maccs_ only and C1b uses chem+desc_ only."""
+    from src.train import _assemble_features
+
+    df, blocks, _, drug_features = _make_synthetic_dataset(seed=11)
+    # Add extra maccs_ and desc_ columns so C1a != C1b
+    drug_features["maccs_2"] = 1.0
+    drug_features["desc_1"] = -0.5
+    drug_features["desc_2"] = 0.25
+
+    row_ids = np.arange(10, dtype=np.int64)
+    x0, d0 = _assemble_features(df, row_ids, blocks, "drug", "cell", "resp", "C0", drug_features)
+    xa, da = _assemble_features(df, row_ids, blocks, "drug", "cell", "resp", "C1a", drug_features)
+    xb, db = _assemble_features(df, row_ids, blocks, "drug", "cell", "resp", "C1b", drug_features)
+    x1, d1 = _assemble_features(df, row_ids, blocks, "drug", "cell", "resp", "C1", drug_features)
+
+    # C0 has 1 chem; maccs has 2 cols; desc has 3 cols; other blocks have 5 cols
+    assert d0["drug"] == 1 and x0.shape[1] == 6
+    assert da["drug"] == 1 + 2 and xa.shape[1] == 8
+    assert db["drug"] == 1 + 3 and xb.shape[1] == 9
+    assert d1["drug"] == 1 + 2 + 3 and x1.shape[1] == 11

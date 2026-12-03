@@ -1,8 +1,10 @@
-"""Leakage-free split generator for PathDSP-X (S1 random, S2 drug-blind, S3 cell-blind)."""
+"""Leakage-free split generator for PathDSP-X (s1 random, s2 drug-blind, s3 cell-blind, s4 scaffold-blind)."""
 
 from __future__ import annotations
 
 import argparse
+import json
+from collections import defaultdict
 from pathlib import Path
 from typing import Iterable
 
@@ -25,6 +27,58 @@ def _load_drugs_ok(status_path: str | Path) -> set[str]:
     return set(ok.tolist())
 
 
+def load_smiles_map(smiles_cache_path: str | Path) -> dict[str, str]:
+    """Load drug -> SMILES mapping from smiles_cache.csv."""
+    path = Path(smiles_cache_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"smiles_cache.csv not found: {path}")
+    cache_df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if not {"drug", "smiles"}.issubset(cache_df.columns):
+        raise ValueError(f"{path} must contain 'drug' and 'smiles' columns.")
+    return {
+        str(row.drug): str(row.smiles).strip()
+        for row in cache_df.itertuples(index=False)
+        if str(row.smiles).strip()
+    }
+
+
+def compute_drug_scaffolds(
+    drugs: Iterable[str],
+    smiles_map: dict[str, str],
+) -> dict[str, str]:
+    """Compute Bemis-Murcko scaffold group IDs per drug (empty scaffolds become singletons)."""
+    from rdkit import Chem
+    from rdkit.Chem.Scaffolds import MurckoScaffold
+
+    scaffolds: dict[str, str] = {}
+    for drug in sorted(set(str(d) for d in drugs)):
+        smi = smiles_map.get(drug, "")
+        if not smi:
+            raise ValueError(f"Missing SMILES for drug {drug!r} when computing scaffolds.")
+        mol = Chem.MolFromSmiles(smi)
+        if mol is None:
+            raise ValueError(f"Invalid SMILES for drug {drug!r}: {smi!r}")
+        scaf = MurckoScaffold.MurckoScaffoldSmiles(mol=mol)
+        scaffolds[drug] = scaf if scaf else f"__empty__{drug}"
+    return scaffolds
+
+
+def load_or_compute_scaffolds(
+    drugs: Iterable[str],
+    processed_dir: str | Path = "data/processed",
+) -> dict[str, str]:
+    """Load cached drug_scaffolds.json if complete, else compute from smiles_cache.csv."""
+    proc = Path(processed_dir)
+    scaf_json = proc / "drug_scaffolds.json"
+    drug_set = set(str(d) for d in drugs)
+    if scaf_json.is_file():
+        cached = json.loads(scaf_json.read_text(encoding="utf-8"))
+        if drug_set.issubset(cached.keys()):
+            return {d: str(cached[d]) for d in drug_set}
+    smiles_map = load_smiles_map(proc / "smiles_cache.csv")
+    return compute_drug_scaffolds(drug_set, smiles_map)
+
+
 def _assign_group_folds(
     groups: pd.Series,
     n_folds: int,
@@ -42,27 +96,66 @@ def _assign_group_folds(
     return groups.astype(str).map(group_to_fold).to_numpy(dtype=np.int64)
 
 
+def _assign_scaffold_folds(
+    drugs: pd.Series,
+    drug_scaffolds: dict[str, str],
+    n_folds: int,
+    seed: int,
+) -> np.ndarray:
+    """Group drugs by scaffold, sort largest first (ties shuffled), assign to fewest-drug fold."""
+    distinct_drugs = sorted(drugs.astype(str).unique().tolist())
+    scaf_to_drugs: dict[str, list[str]] = defaultdict(list)
+    for d in distinct_drugs:
+        if d not in drug_scaffolds:
+            raise ValueError(f"Drug {d!r} missing from drug_scaffolds mapping.")
+        scaf_to_drugs[drug_scaffolds[d]].append(d)
+
+    groups = [(scaf, scaf_to_drugs[scaf]) for scaf in sorted(scaf_to_drugs)]
+    if len(groups) < n_folds:
+        raise ValueError(
+            f"Cannot create {n_folds} scaffold folds from only {len(groups)} scaffold groups."
+        )
+
+    rng = np.random.default_rng(seed)
+    perm = rng.permutation(len(groups))
+    shuffled_groups = [groups[int(i)] for i in perm]
+    ordered_groups = sorted(shuffled_groups, key=lambda item: len(item[1]), reverse=True)
+
+    fold_drug_counts = [0] * n_folds
+    drug_to_fold: dict[str, int] = {}
+    for _, grp_drugs in ordered_groups:
+        target_fold = min(range(n_folds), key=lambda f_idx: fold_drug_counts[f_idx])
+        fold_drug_counts[target_fold] += len(grp_drugs)
+        for d in grp_drugs:
+            drug_to_fold[d] = target_fold
+
+    return drugs.astype(str).map(drug_to_fold).to_numpy(dtype=np.int64)
+
+
 def make_splits(
     df: pd.DataFrame,
     drugs_ok: Iterable[str],
     seed: int,
     folds_cfg: dict[str, int] | None = None,
+    drug_scaffolds: dict[str, str] | None = None,
     config_path: str | Path = "configs/config.yaml",
 ) -> pd.DataFrame:
-    """Generate test fold assignments for protocols s1, s2, and s3.
+    """Generate test fold assignments for protocols s1, s2, s3, and optionally s4.
 
     Args:
         df: Input PathDSP DataFrame (positional index ``0..N-1``).
         drugs_ok: Collection of drug names with valid SMILES/features.
         seed: Random seed controlling fold shuffling.
-        folds_cfg: Optional mapping ``{'s1': int, 's2': int, 's3': int}``.
+        folds_cfg: Optional mapping ``{'s1': int, 's2': int, 's3': int, 's4': int}``.
+        drug_scaffolds: Optional mapping ``drug -> scaffold_group`` for ``s4``.
         config_path: Path to YAML config used when ``folds_cfg`` is omitted.
 
     Returns:
         DataFrame with columns ``[row_id, protocol, fold, seed]``.
     """
+    cfg = load_config(config_path) if (folds_cfg is None or ("s4" in (folds_cfg or {}) and drug_scaffolds is None)) else None
     if folds_cfg is None:
-        cfg = load_config(config_path)
+        assert cfg is not None
         folds_cfg = {k: int(v) for k, v in cfg["folds"].items()}
 
     drug_col = str(df.columns[0])
@@ -124,6 +217,28 @@ def make_splits(
         )
     )
 
+    # s4: scaffold-blind grouped folds
+    if "s4" in folds_cfg:
+        if drug_scaffolds is None:
+            proc_dir = Path(cfg["paths"]["processed"]) if cfg is not None else Path("data/processed")
+            drug_scaffolds = load_or_compute_scaffolds(
+                kept_df[drug_col].astype(str).unique(), processed_dir=proc_dir
+            )
+        n_s4 = int(folds_cfg["s4"])
+        s4_folds = _assign_scaffold_folds(
+            kept_df[drug_col], drug_scaffolds=drug_scaffolds, n_folds=n_s4, seed=int(seed)
+        )
+        records.append(
+            pd.DataFrame(
+                {
+                    "row_id": kept_row_ids,
+                    "protocol": "s4",
+                    "fold": s4_folds,
+                    "seed": int(seed),
+                }
+            )
+        )
+
     return pd.concat(records, ignore_index=True)
 
 
@@ -135,6 +250,7 @@ def make_val_split(
     fold: int,
     val_fraction: float | None = None,
     val_seed_multiplier: int | None = None,
+    drug_scaffolds: dict[str, str] | None = None,
     config_path: str | Path = "configs/config.yaml",
 ) -> tuple[np.ndarray, np.ndarray]:
     """Split training row IDs into (fit_row_ids, val_row_ids) without leakage.
@@ -142,17 +258,19 @@ def make_val_split(
     Args:
         df: Full input DataFrame (indexed positionally by ``row_id``).
         train_row_ids: Training row indices for the current fold.
-        protocol: One of ``'s1'``, ``'s2'``, or ``'s3'``.
+        protocol: One of ``'s1'``, ``'s2'``, ``'s3'``, or ``'s4'``.
         seed: Experiment seed.
         fold: Current test fold index.
         val_fraction: Fraction of training rows/groups held out for validation.
         val_seed_multiplier: Multiplier for deterministic validation RNG seed.
+        drug_scaffolds: Optional mapping ``drug -> scaffold_group`` used for ``'s4'``.
         config_path: Config YAML path used when optional args are omitted.
 
     Returns:
         Tuple ``(fit_row_ids, val_row_ids)`` of sorted ``np.int64`` arrays.
     """
-    if val_fraction is None or val_seed_multiplier is None:
+    cfg = None
+    if val_fraction is None or val_seed_multiplier is None or (protocol == "s4" and drug_scaffolds is None):
         cfg = load_config(config_path)
         if val_fraction is None:
             val_fraction = float(cfg["val_fraction"])
@@ -179,8 +297,16 @@ def make_val_split(
         group_series = df.iloc[train_ids][drug_col].astype(str).to_numpy()
     elif protocol == "s3":
         group_series = df.iloc[train_ids][cell_col].astype(str).to_numpy()
+    elif protocol == "s4":
+        train_drugs = df.iloc[train_ids][drug_col].astype(str).to_numpy()
+        if drug_scaffolds is None:
+            assert cfg is not None
+            drug_scaffolds = load_or_compute_scaffolds(
+                set(train_drugs.tolist()), processed_dir=cfg["paths"]["processed"]
+            )
+        group_series = np.array([drug_scaffolds[d] for d in train_drugs], dtype=object)
     else:
-        raise ValueError(f"Unknown protocol: {protocol!r}. Expected 's1', 's2', or 's3'.")
+        raise ValueError(f"Unknown protocol: {protocol!r}. Expected 's1', 's2', 's3', or 's4'.")
 
     distinct_groups = np.array(sorted(set(group_series.tolist())))
     if len(distinct_groups) < 2:
@@ -240,8 +366,26 @@ def generate_and_save_splits(
     folds_cfg = {k: int(v) for k, v in cfg["folds"].items()}
     seeds = [int(s) for s in cfg["seeds"]]
 
+    drug_scaffolds: dict[str, str] | None = None
+    if "s4" in folds_cfg:
+        smiles_map = load_smiles_map(processed_dir / "smiles_cache.csv")
+        drug_scaffolds = compute_drug_scaffolds(drugs_ok, smiles_map)
+        processed_dir.mkdir(parents=True, exist_ok=True)
+        scaf_path = processed_dir / "drug_scaffolds.json"
+        scaf_path.write_text(json.dumps(drug_scaffolds, indent=2), encoding="utf-8")
+        print(
+            f"Saved {len(drug_scaffolds)} drug scaffolds "
+            f"({len(set(drug_scaffolds.values()))} distinct groups) to {scaf_path}"
+        )
+
     split_parts = [
-        make_splits(df, drugs_ok=drugs_ok, seed=seed, folds_cfg=folds_cfg)
+        make_splits(
+            df,
+            drugs_ok=drugs_ok,
+            seed=seed,
+            folds_cfg=folds_cfg,
+            drug_scaffolds=drug_scaffolds,
+        )
         for seed in seeds
     ]
     splits_df = pd.concat(split_parts, ignore_index=True)
@@ -262,7 +406,7 @@ def generate_and_save_splits(
 
 def main() -> None:
     """CLI entry point for generating leakage-free CV splits."""
-    parser = argparse.ArgumentParser(description="Generate PathDSP-X CV splits (S4).")
+    parser = argparse.ArgumentParser(description="Generate PathDSP-X CV splits (S4/SC).")
     parser.add_argument("--path", default=None, help="Path to raw input table.")
     parser.add_argument("--status", default=None, help="Path to drug_status.csv.")
     parser.add_argument("--config", default="configs/config.yaml", help="Path to config YAML.")

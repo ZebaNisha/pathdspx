@@ -37,7 +37,7 @@ RUNS_COLUMNS = [
 ]
 PREDS_COLUMNS = ["drug", "cell", "fold", "y_true", "y_pred"]
 CELL_AND_DG_BLOCKS = ("dg", "exp", "mut", "cnv")
-IMPLEMENTED_CONFIGS = ("C0", "C1", "C2", "C3")
+IMPLEMENTED_CONFIGS = ("C0", "C1", "C1a", "C1b", "C2", "C3")
 
 
 def set_global_seed(seed: int) -> None:
@@ -101,7 +101,7 @@ def _assemble_features(
 
     if config_name in ("C0", "C2"):
         x_drug_block = x_chem
-    elif config_name in ("C1", "C3"):
+    elif config_name in ("C1", "C1a", "C1b", "C3"):
         if drug_features is None:
             raise ValueError(f"drug_features table is required for config {config_name}.")
         if any(str(col) in forbidden for col in drug_features.columns):
@@ -110,7 +110,18 @@ def _assemble_features(
         missing_drugs = set(drugs) - set(drug_features.index.astype(str))
         if missing_drugs:
             raise ValueError(f"Drugs missing from drug_features: {sorted(missing_drugs)[:10]}")
-        x_drug_extra = drug_features.loc[drugs].to_numpy(dtype=np.float64)
+        if config_name == "C1a":
+            extra_cols = [c for c in drug_features.columns if str(c).startswith("maccs_")]
+            if not extra_cols:
+                raise ValueError("No maccs_ columns found in drug_features for C1a.")
+            x_drug_extra = drug_features.loc[drugs, extra_cols].to_numpy(dtype=np.float64)
+        elif config_name == "C1b":
+            extra_cols = [c for c in drug_features.columns if str(c).startswith("desc_")]
+            if not extra_cols:
+                raise ValueError("No desc_ columns found in drug_features for C1b.")
+            x_drug_extra = drug_features.loc[drugs, extra_cols].to_numpy(dtype=np.float64)
+        else:
+            x_drug_extra = drug_features.loc[drugs].to_numpy(dtype=np.float64)
         x_drug_block = np.hstack([x_chem, x_drug_extra])
     else:
         raise ValueError(f"Unsupported config_name: {config_name!r}")
@@ -157,6 +168,9 @@ def _load_default_tables(cfg: dict[str, Any], need_drug_feats: bool) -> dict[str
     }
     if need_drug_feats:
         tables["drug_features"] = pd.read_parquet(proc_dir / "drug_features.parquet")
+    scaf_path = proc_dir / "drug_scaffolds.json"
+    if scaf_path.is_file():
+        tables["drug_scaffolds"] = json.loads(scaf_path.read_text(encoding="utf-8"))
     return tables
 
 
@@ -189,7 +203,7 @@ def _build_model_and_loss(
     cfg: dict[str, Any],
 ) -> tuple[nn.Module, nn.Module, dict[str, Any]]:
     """Instantiate model, criterion, and active hyperparameter dict by config name."""
-    if config_name in ("C0", "C1"):
+    if config_name in ("C0", "C1", "C1a", "C1b"):
         model_cfg = cfg["baseline"]
         in_dim = sum(dims.values())
         model: nn.Module = BaselineFNN(
@@ -254,7 +268,7 @@ def train_one(
     set_global_seed(int(seed))
     print(f"[seed={int(seed)}] Starting {config_name} | protocol={protocol} | fold={fold}")
 
-    need_drug_feats = config_name in ("C1", "C3")
+    need_drug_feats = config_name in ("C1", "C1a", "C1b", "C3")
     if tables is None:
         tables = _load_default_tables(cfg, need_drug_feats=need_drug_feats)
 
@@ -293,6 +307,7 @@ def train_one(
         fold=int(fold),
         val_fraction=float(cfg["val_fraction"]),
         val_seed_multiplier=int(cfg["val_seed_multiplier"]),
+        drug_scaffolds=tables.get("drug_scaffolds"),
     )
 
     x_fit_raw, dims = _assemble_features(
