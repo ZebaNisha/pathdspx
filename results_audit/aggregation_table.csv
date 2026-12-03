@@ -1,0 +1,6 @@
+metric_label,table_column,definition,unit_of_analysis
+fold-level mean (rmse_mean / mae_mean / r2_mean / pearson_mean / spearman_mean),"table_main.csv: *_mean, *_std",Unweighted arithmetic mean and sample std (ddof=1) over all (fold x seed) runs (n_runs = n_folds * n_seeds).,fold-seed run
+pooled RMSE (rmse_pooled),table_main.csv: rmse_pooled,Root mean squared error computed over all concatenated test predictions across all folds and seeds.,drug-cell test row
+per-seed mean (rmse_per_seed_mean / std),"table_main.csv: rmse_per_seed_mean, rmse_per_seed_std","For each seed, RMSE pooled over all folds of that seed; then mean and std (ddof=1) across seeds.",seed
+per-drug mean (s2 / s4),"table_perdrug.csv, table_perdrug_s4.csv, table_stats.csv","For each drug with >= 10 test rows, RMSE computed per seed across that drug's test rows, averaged across seeds; paired comparisons resample drugs.",drug (n=138)
+per-cell mean (s3),"table_percell.csv, table_stats.csv","For each cell with >= 10 test rows, RMSE computed per seed across that cell's test rows, averaged across seeds; paired comparisons resample cells.",cell

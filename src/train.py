@@ -243,6 +243,7 @@ def train_one(
     tables: dict[str, Any] | None = None,
     cfg: dict[str, Any] | None = None,
     tag: str | None = None,
+    save_models: bool = False,
 ) -> tuple[dict[str, Any], pd.DataFrame]:
     """Train and evaluate a single (config, protocol, fold, seed) experiment run.
 
@@ -421,7 +422,7 @@ def train_one(
         columns=PREDS_COLUMNS,
     )
 
-    results_dir = Path(cfg["paths"]["results"])
+    results_dir = Path("results_ex") if (save_models and tag == "ex") else Path(cfg["paths"]["results"])
     runs_filename = f"runs_{tag}.csv" if tag else "runs.csv"
     pred_filename = (
         f"{config_name}_{protocol}_{int(seed)}_{tag}.parquet"
@@ -434,5 +435,27 @@ def train_one(
         pred_df,
         fold=int(fold),
     )
+
+    if save_models:
+        models_dir = Path("results_ex") / "models"
+        models_dir.mkdir(parents=True, exist_ok=True)
+        cpu_state = {k: v.detach().cpu() for k, v in best_state.items()}
+        ckpt = {
+            "config_name": config_name,
+            "protocol": protocol,
+            "fold": int(fold),
+            "seed": int(seed),
+            "dims": dims,
+            "model_state_dict": cpu_state,
+            "scaler_mean": x_fit_raw.mean(axis=0).astype(np.float64),
+            "scaler_std": x_fit_raw.std(axis=0, ddof=0).astype(np.float64),
+            "scaler_std_eps": float(cfg["scaler_std_eps"]),
+            "scaler_clip": clip_val,
+            "model_cfg": model_cfg,
+        }
+        torch.save(
+            ckpt,
+            models_dir / f"{config_name}_{protocol}_{int(seed)}_f{int(fold)}.pt",
+        )
 
     return metrics_dict, pred_df

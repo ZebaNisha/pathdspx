@@ -38,6 +38,7 @@ def run_experiments(
     patience: int | None = None,
     tag: str | None = None,
     config_path: str | Path = "configs/config.yaml",
+    save_models: bool = False,
 ) -> None:
     """Loop over requested experiments, skipping completed runs."""
     for config_name in configs:
@@ -61,7 +62,7 @@ def run_experiments(
 
     raw_dir = Path(cfg["paths"]["data_raw"])
     proc_dir = Path(cfg["paths"]["processed"])
-    results_dir = Path(cfg["paths"]["results"])
+    results_dir = Path("results_ex") if (save_models and tag == "ex") else Path(cfg["paths"]["results"])
 
     need_drug_feats = any(c in ("C1", "C1a", "C1b", "C3") for c in configs)
     tables: dict[str, Any] = {
@@ -104,6 +105,7 @@ def run_experiments(
                         tables=tables,
                         cfg=cfg,
                         tag=tag,
+                        save_models=save_models,
                     )
                     completed.add(key)
                     print(
@@ -127,6 +129,12 @@ def main() -> None:
     parser.add_argument("--patience", type=int, default=None, help="Optional patience override.")
     parser.add_argument("--tag", default=None, help="Optional output tag for runs/preds files.")
     parser.add_argument("--config", default="configs/config.yaml", help="Path to config YAML.")
+    parser.add_argument(
+        "--save_models",
+        action="store_true",
+        default=False,
+        help="Save best-epoch weights and scaler stats to results_ex/models/.",
+    )
     args = parser.parse_args()
 
     run_experiments(
@@ -140,6 +148,7 @@ def main() -> None:
         patience=args.patience,
         tag=args.tag,
         config_path=args.config,
+        save_models=args.save_models,
     )
 
 
