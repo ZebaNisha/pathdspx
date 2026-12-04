@@ -1,5 +1,9 @@
-data/raw/*.zip
-data/raw/*.txt
+data/raw/*
+!data/raw/.gitkeep
+*.pt
+results_ex/models/
+results/results_ex*
+results_ex/*.zip
 data/processed/table.parquet
 dataset/
 __pycache__/
@@ -8,3 +12,18 @@ __pycache__/
 results/runs*.csv
 results/preds/*.parquet
 results/pathdsp_results*
+
+# Local Python and web development
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+node_modules/
+/frontend/dist/
+/backend/data/*.db
+/backend/data/*.db-*
+
+# Working copies of explainability outputs; the release is in results_final/.
+/results_ex/*.log
+/results_ex/preds/

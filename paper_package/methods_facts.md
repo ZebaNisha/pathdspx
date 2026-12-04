@@ -1,0 +1,23 @@
+- PathDSP drug–cell responses (negative log IC50). rows=37732, drugs=144, cells=319, dup_pairs=0, nonfinite_feat=0, nonfinite_resp=0, blocks={'chem': 256, 'dg': 196, 'exp': 187, 'mut': 196, 'cnv': 196} (total=1031), drug_features=(144, 343, nonfinite=0), drugs_match=True — `results_audit/audit_report.md`, A2; `src/stats.py`.
+- Feature block sizes: {'chem': 256, 'dg': 196, 'exp': 187, 'mut': 196, 'cnv': 196, 'total': 1031}. EXP has 187 of 196 pathways. — `data/processed/blocks.json`.
+- Added 166 MACCS bits and 177 descriptors alongside original CHEM. C0/C2 use original features; C1/C3 add both families; C1a adds MACCS, C1b descriptors. — `data/processed/drug_features.parquet`; `src/train.py`.
+- Random pair, drug-, cell- and scaffold-blind folds respectively: {'s1': 10, 's2': 5, 's3': 5, 's4': 5}; seeds [11, 22, 33]. Grouped drug/cell folds replace leave-one-out. — `configs/config.yaml`, `src/splits.py`; original paper cited in `results_final/original_paper_excerpt.txt`.
+- **Architecture**: `C0`/`C1`/`C1a`/`C1b` use `BaselineFNN` (flat MLP `[1000, 800, 500, 100]` with ReLU); `C2`/`C3` use `PathDSPX` (modality-specific Linear+LayerNorm+GELU encoders with `enc_dim=128`, drug/cell projections, explicit `[d, c, d*c, |d-c|]` interaction, and MLP head `[256, 64]`). — `results_audit/audit_report.md`.
+- **Loss function**: `C0`/`C1`/`C1a`/`C1b` use `MSELoss`; `C2`/`C3` use `HuberLoss(delta=1.0)`. — `results_audit/audit_report.md`.
+- **Weight decay**: `C0`/`C1`/`C1a`/`C1b` use `1e-5`; `C2`/`C3` use `1e-4`. — `results_audit/audit_report.md`.
+- **Dropout**: `C0`/`C1`/`C1a`/`C1b` use `0.1`; `C2`/`C3` use `drug_dropout=0.3` and `dropout=0.2`. — `results_audit/audit_report.md`.
+- **Matched training schedule**: All matched runs (`C0..C3`, `C1a`, `C1b`) were invoked with CLI overrides `--batch 128 --lr 0.001 --max_epochs 300 --patience 20` (note: CLI override values are not stored as columns in `runs_matched.csv`; `epochs <= 300` is verified directly from `runs_matched.csv`). — `results_audit/audit_report.md`.
+- **6 drugs excluded from per-drug statistics (`<10` test rows)**: `BI-2536`, `Doramapimod`, `JQ1`, `NU7441`, `Ribociclib`, `ZM447439`. — `results_audit/audit_report.md`.
+- **Authors' baseline coverage (`runs_authors.csv`)**: covers `s2` and `s3` only (`s1` has folds `0-3` only, missing folds `4-9`). — `results_audit/audit_report.md`.
+- baseline defaults: {'hidden': [1000, 800, 500, 100], 'dropout': 0.1, 'lr': 0.0004, 'weight_decay': 1e-05, 'batch': 12, 'max_epochs': 800, 'patience': 30, 'loss': 'mse'}. — `configs/config.yaml`.
+- x_model defaults: {'enc_dim': 128, 'drug_dropout': 0.3, 'dropout': 0.2, 'head_hidden': [256, 64], 'lr': 0.001, 'weight_decay': 0.0001, 'batch': 128, 'max_epochs': 300, 'patience': 20, 'loss': 'huber', 'huber_delta': 1.0}. — `configs/config.yaml`.
+- Validation fraction 0.1; fit-only z-score, low-SD cutoff 1e-08, clipping at ±10.0. — `configs/config.yaml`; `src/train.py`.
+- Metrics: RMSE, MAE, R-squared, Pearson and Spearman. Paired Wilcoxon signed-rank tests, paired bootstrap intervals and Holm adjustment for the designated family. — `src/metrics.py`; `src/stats.py`.
+- Bootstrap resamples 2000, bootstrap seed 0; minimum group size 10. — `configs/config.yaml`.
+- Original fingerprint check: Morgan Soft Check vs. table CHEM_ (256 bits) on 144 ok drugs:;   radius=3: exact_match=141/144 (0.9792), mean_tanimoto=0.9896 — `results/tables/smiles_check.txt`.
+- C0 random-split RMSE 0.42113125633074355 versus published 0.35; cause not established. — `results/tables/table_main.csv`; `results_final/original_paper_excerpt.txt`.
+- Scaffold-blind and twin analyses were post hoc. — `RULES.md` (prespecified hypotheses); `src/twin.py`; `results/tables/s4_similarity_bins.csv`.
+- H2 (s3 C3 vs C0, >= 3.0% rel reduction & 95% CI < 0): not met | C0=0.5957, C3=0.5781, diff=-0.0176 (-2.95%), 95% CI=[-0.0258, -0.0096], p=6.623e-05, holm_p=1.987e-04 — `results/tables/verdict.txt`.
+- single drug-blind runs vary by about 0.04 RMSE — `results_audit/audit_report.md`.
+- Upstream cell features were computed unsupervised on all cells (investigator disclosure); downstream scaling uses fit rows only. — `results_final/README.md` (investigator disclosure); `src/train.py`.
+- Attributions are associations, not causal effects. — `src/ex_attribution.py`.

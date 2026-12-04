@@ -1,0 +1,57 @@
+H1 (s2 C3 vs C0, >= 5.0% rel reduction & 95% CI < 0): met | C0=0.9747, C3=0.8696, diff=-0.1052 (-10.79%), 95% CI=[-0.1616, -0.0467], p=4.351e-05, holm_p=1.740e-04 [raw diff=-0.10515750500502587, relative %=-10.788492371224596, CI upper=-0.046736216991548125, threshold=5.0]
+H2 (s3 C3 vs C0, >= 3.0% rel reduction & 95% CI < 0): not met | C0=0.5957, C3=0.5781, diff=-0.0176 (-2.95%), 95% CI=[-0.0258, -0.0096], p=6.623e-05, holm_p=1.987e-04 [raw diff=-0.01758609168417689, relative %=-2.952278115100733, CI upper=-0.009555937999969103, threshold=3.0]
+H3 (s1 C3 vs C0, C3 - C0 <= 0.01): met | C0=0.4211, C3=0.4061, diff=-0.0150 (-3.56%), 95% CI=[-0.0169, -0.0130], p=1.953e-03, holm_p=1.953e-03 [raw diff=-0.014983506312707135, relative %=-3.557918365702959, CI upper=-0.012997134479750226, threshold=0.01]
+Secondary (s2 C1 vs C0, >= 5.0% rel reduction & 95% CI < 0): met | C0=0.9747, C1=0.8926, diff=-0.0821 (-8.43%), 95% CI=[-0.1248, -0.0382], p=1.569e-04, holm_p=3.139e-04 [raw diff=-0.08213359399309515, relative %=-8.426385279618561, CI upper=-0.038200954345333486, threshold=5.0]
+MISSING: results_ex\ex_summary.md
+MISSING: H4 verdict
+main.s4.C0.rmse_std recomputed 0.11426905169963655 absolute difference 1.3877787807814457e-17
+main.s4.C1b.spearman_std recomputed 0.08998078099065163 absolute difference 0.0
+main.s4.C0.spearman_std recomputed 0.0901961404608758 absolute difference 1.3877787807814457e-17
+main.s4.C1a.rmse_mean recomputed 1.0564531156817272 absolute difference 0.0
+main.s4.C3.spearman_mean recomputed 0.4818657824913812 absolute difference 5.551115123125783e-17
+main.s2.C1a.mae_mean recomputed 0.83237490136383 absolute difference 0.0
+main.s2.C1.spearman_std recomputed 0.0920511448948761 absolute difference 1.3877787807814457e-17
+main.s4.C1a.rmse_std recomputed 0.1080531136491635 absolute difference 0.0
+main.s4.C1.mae_std recomputed 0.08044891738107365 absolute difference 2.7755575615628914e-17
+main.s1.C3.mae_mean recomputed 0.30208903624924444 absolute difference 0.0
+n runs main.s1.C0.n_runs 30
+fold-level mean main.s1.C0.mae_mean 0.3137212387048534
+fold-level standard deviation main.s1.C0.mae_std 0.006377669646261817
+pooled main.s1.C0.rmse_pooled 0.42121582883423686
+seed-level main.s1.C0.rmse_per_seed_mean 0.4212079737627817
+seed-level standard deviation main.s1.C0.rmse_per_seed_std 0.003150547372663254
+count stats.s1.C3 vs C0.fold.n_units 10
+p-value stats.s1.C3 vs C0.fold.wilcoxon_p 0.001953125
+CI stats.s1.C3 vs C0.fold.ci_low -0.016903296318477964
+metadata stats.s1.C3 vs C0.fold.is_primary_holm True
+per-drug mean stats.s2.C3 vs C0.drug.mean_ref 0.9747191858382851
+per-cell mean stats.s3.C3 vs C0.cell.mean_ref 0.595678692810987
+per-drug standard deviation similarity.<0.3.C0_rmse_std 0.5134783957698271
+single run a12.C0.stored 1.009209
+MISSING: results_ex/block_sensitivity.csv
+MISSING: results_ex/pathway_sensitivity_top20.csv
+MISSING: results_ex/drug_feature_top15.csv
+MISSING: results_ex/fig_block_sensitivity.png
+MISSING: results_ex/fig_pathway_top20.png
+MISSING: results_ex/fig_drug_feat_top15.png
+MISSING: results_ex/
+Causal wording: results_audit\audit_report.md []
+MISSING: shap
+MISSING: results_ex/runs_ex.csv
+MISSING: results_ex/*.csv
+MISSING: results_ex/ex_summary.md
+MISSING: exact historical experiment command transcripts
+Protocol metrics: fold-level means (results/tables/table_main.csv)
+s1 C0 0.42113125633074355 0.3137212387048534 0.9370818006725217 0.9096289244342259
+s1 C3 0.40614775001803655 0.30208903624924444 0.9416270454748533 0.9149749614575576
+s1 B_ridge 0.5083138554732115 0.3785777848082008 0.9064412682029669 0.8728180265350127
+s2 C0 1.1194305627437202 0.8662016131746728 0.41669932684054 0.39831166796266176
+s2 C3 1.004757965957345 0.7578850157875977 0.5534066379290505 0.5168226165207579
+s2 B_cell 1.1214393057566423 0.8638301492329999 0.35974713069189534 0.3899587973415014
+s3 C0 0.6233766319377803 0.4697521959939338 0.8592398173888948 0.8030650340958203
+s3 C3 0.6001820597499151 0.4475995101794924 0.8687288232801034 0.8154304417640079
+s3 B_drug 0.6570506740837249 0.4990366868276549 0.8385409663489773 0.76743824219427
+s4 C0 1.1192592962060743 0.8702558909033852 0.4297966414239481 0.39818190444949875
+s4 C3 1.037974488742432 0.7760113385009042 0.5456352810489709 0.4818657824913811
+s4 B_cell 1.1306864415988833 0.8726684150271732 0.3699753395845501 0.3936498077747507
+Checks: {'H1': True, 'H2': True, 'H3': True, 'Secondary': True, 'stored audit': True, 'ledger sample': True}

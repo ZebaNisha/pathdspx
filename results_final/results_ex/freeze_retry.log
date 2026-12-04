@@ -1,0 +1,18 @@
+[PART 2] Compared 40 runs: max_abs_rmse_diff=0.032341, mean_abs_diff=0.001871, within_0.05=40/40
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\pathdsp-x\src\ex_attribution.py", line 752, in <module>
+    main()
+    ~~~~^^
+  File "E:\pathdsp-x\src\ex_attribution.py", line 748, in main
+    run_explainability(config_path=args.config, ex_dir_path=args.ex_dir)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\pathdsp-x\src\ex_attribution.py", line 362, in run_explainability
+    pw_imp = permutation_importance(
+        pred_fn, x_test, y_test, pw_multi_map, n_repeats=5, rng=rng_global
+    )
+  File "E:\pathdsp-x\src\ex_attribution.py", line 122, in permutation_importance
+    x_perm[:, idx_arr] = x_scaled[perm][:, idx_arr]
+                         ~~~~~~~~^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 31.1 MiB for an array with shape (7912, 1031) and data type float32

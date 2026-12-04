@@ -1,0 +1,144 @@
+3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]
+torch: 2.12.0
+numpy: 2.4.6
+pandas: 3.0.1
+scikit-learn: 1.8.0
+scipy: 1.17.1
+rdkit: 2026.3.6
+MISSING: shap
+git branch --show-current
+main
+git rev-parse --short HEAD
+2608811
+git status --short
+?? "results/results_ex (1).zip"
+?? "results/results_ex (1)/"
+results/runs_matched.csv: 345 rows
+results/runs_authors.csv: 14 rows
+results/preds/B_cell_s2_11_matched.parquet: 37732 rows
+results/preds/B_cell_s2_22_matched.parquet: 37732 rows
+results/preds/B_cell_s2_33_matched.parquet: 37732 rows
+results/preds/B_cell_s4_11_matched.parquet: 37732 rows
+results/preds/B_cell_s4_22_matched.parquet: 37732 rows
+results/preds/B_cell_s4_33_matched.parquet: 37732 rows
+results/preds/B_drug_s1_11_matched.parquet: 37732 rows
+results/preds/B_drug_s1_22_matched.parquet: 37732 rows
+results/preds/B_drug_s1_33_matched.parquet: 37732 rows
+results/preds/B_drug_s3_11_matched.parquet: 37732 rows
+results/preds/B_drug_s3_22_matched.parquet: 37732 rows
+results/preds/B_drug_s3_33_matched.parquet: 37732 rows
+results/preds/B_global_s1_11_matched.parquet: 37732 rows
+results/preds/B_global_s1_22_matched.parquet: 37732 rows
+results/preds/B_global_s1_33_matched.parquet: 37732 rows
+results/preds/B_global_s2_11_matched.parquet: 37732 rows
+results/preds/B_global_s2_22_matched.parquet: 37732 rows
+results/preds/B_global_s2_33_matched.parquet: 37732 rows
+results/preds/B_global_s3_11_matched.parquet: 37732 rows
+results/preds/B_global_s3_22_matched.parquet: 37732 rows
+results/preds/B_global_s3_33_matched.parquet: 37732 rows
+results/preds/B_global_s4_11_matched.parquet: 37732 rows
+results/preds/B_global_s4_22_matched.parquet: 37732 rows
+results/preds/B_global_s4_33_matched.parquet: 37732 rows
+results/preds/B_ridge_s1_11_matched.parquet: 37732 rows
+results/preds/B_ridge_s1_22_matched.parquet: 37732 rows
+results/preds/B_ridge_s1_33_matched.parquet: 37732 rows
+results/preds/C0_s1_11_authors.parquet: 15094 rows
+results/preds/C0_s1_11_diag.parquet: 3774 rows
+results/preds/C0_s1_11_matched.parquet: 37732 rows
+results/preds/C0_s1_22_matched.parquet: 37732 rows
+results/preds/C0_s1_33_matched.parquet: 37732 rows
+results/preds/C0_s2_11_authors.parquet: 37732 rows
+results/preds/C0_s2_11_diag.parquet: 7172 rows
+results/preds/C0_s2_11_matched.parquet: 37732 rows
+results/preds/C0_s2_11_smoke.parquet: 7912 rows
+results/preds/C0_s2_22_matched.parquet: 37732 rows
+results/preds/C0_s2_33_matched.parquet: 37732 rows
+results/preds/C0_s3_11_authors.parquet: 37732 rows
+results/preds/C0_s3_11_matched.parquet: 37732 rows
+results/preds/C0_s3_22_matched.parquet: 37732 rows
+results/preds/C0_s3_33_matched.parquet: 37732 rows
+results/preds/C0_s4_11_matched.parquet: 37732 rows
+results/preds/C0_s4_22_matched.parquet: 37732 rows
+results/preds/C0_s4_33_matched.parquet: 37732 rows
+results/preds/C1_s1_11_matched.parquet: 37732 rows
+results/preds/C1_s1_22_matched.parquet: 37732 rows
+results/preds/C1_s1_33_matched.parquet: 37732 rows
+results/preds/C1_s2_11_matched.parquet: 37732 rows
+results/preds/C1_s2_11_smoke.parquet: 7912 rows
+results/preds/C1_s2_22_matched.parquet: 37732 rows
+results/preds/C1_s2_33_matched.parquet: 37732 rows
+results/preds/C1_s3_11_matched.parquet: 37732 rows
+results/preds/C1_s3_22_matched.parquet: 37732 rows
+results/preds/C1_s3_33_matched.parquet: 37732 rows
+results/preds/C1_s4_11_matched.parquet: 37732 rows
+results/preds/C1_s4_22_matched.parquet: 37732 rows
+results/preds/C1_s4_33_matched.parquet: 37732 rows
+results/preds/C1a_s2_11_matched.parquet: 37732 rows
+results/preds/C1a_s2_22_matched.parquet: 37732 rows
+results/preds/C1a_s2_33_matched.parquet: 37732 rows
+results/preds/C1a_s4_11_matched.parquet: 37732 rows
+results/preds/C1a_s4_22_matched.parquet: 37732 rows
+results/preds/C1a_s4_33_matched.parquet: 37732 rows
+results/preds/C1b_s2_11_matched.parquet: 37732 rows
+results/preds/C1b_s2_22_matched.parquet: 37732 rows
+results/preds/C1b_s2_33_matched.parquet: 37732 rows
+results/preds/C1b_s4_11_matched.parquet: 37732 rows
+results/preds/C1b_s4_22_matched.parquet: 37732 rows
+results/preds/C1b_s4_33_matched.parquet: 37732 rows
+results/preds/C2_s1_11_matched.parquet: 37732 rows
+results/preds/C2_s1_22_matched.parquet: 37732 rows
+results/preds/C2_s1_33_matched.parquet: 37732 rows
+results/preds/C2_s2_11_matched.parquet: 37732 rows
+results/preds/C2_s2_11_smoke.parquet: 7912 rows
+results/preds/C2_s2_22_matched.parquet: 37732 rows
+results/preds/C2_s2_33_matched.parquet: 37732 rows
+results/preds/C2_s3_11_matched.parquet: 37732 rows
+results/preds/C2_s3_22_matched.parquet: 37732 rows
+results/preds/C2_s3_33_matched.parquet: 37732 rows
+results/preds/C3_s1_11_matched.parquet: 37732 rows
+results/preds/C3_s1_22_matched.parquet: 37732 rows
+results/preds/C3_s1_33_matched.parquet: 37732 rows
+results/preds/C3_s2_11_matched.parquet: 37732 rows
+results/preds/C3_s2_11_smoke.parquet: 7912 rows
+results/preds/C3_s2_22_matched.parquet: 37732 rows
+results/preds/C3_s2_33_matched.parquet: 37732 rows
+results/preds/C3_s3_11_matched.parquet: 37732 rows
+results/preds/C3_s3_22_matched.parquet: 37732 rows
+results/preds/C3_s3_33_matched.parquet: 37732 rows
+results/preds/C3_s4_11_matched.parquet: 37732 rows
+results/preds/C3_s4_22_matched.parquet: 37732 rows
+results/preds/C3_s4_33_matched.parquet: 37732 rows
+MISSING: results_ex/runs_ex.csv
+MISSING: results_ex/*.csv
+MISSING: results_ex/ex_summary.md
+results_audit/audit_report.md: 76 lines
+results_audit/twin_stratified.csv: 8 rows
+data/processed/blocks.json: 7 top-level keys
+data/processed/splits.parquet: 452784 rows
+data/processed/drug_features.parquet: 144 rows
+protocol    s1    s2    s3    s4
+config                          
+C0        30.0  15.0  15.0  15.0
+C1        30.0  15.0  15.0  15.0
+C1a        NaN  15.0   NaN  15.0
+C1b        NaN  15.0   NaN  15.0
+C2        30.0  15.0  15.0   NaN
+C3        30.0  15.0  15.0  15.0
+Counts match: True; duplicates: 0; NaN metrics: 0
+seed  protocol
+11    s1             [0, 1, 2, 3]
+      s2          [0, 1, 2, 3, 4]
+      s3          [0, 1, 2, 3, 4]
+Stored table_main.csv: protocol,config,fold-level mean RMSE,MAE,Pearson,Spearman
+s1,C0,0.4211312563307437,0.3137212387048535,0.9370818006725217,0.9096289244342259
+s1,C3,0.40614775001803655,0.30208903624924444,0.9416270454748533,0.9149749614575576
+s1,B_ridge,0.5083138554732115,0.3785777848082008,0.9064412682029667,0.8728180265350127
+s2,C0,1.1194305627437202,0.8662016131746728,0.41669932684054,0.39831166796266176
+s2,C3,1.004757965957345,0.7578850157875977,0.5534066379290505,0.5168226165207579
+s2,B_cell,1.1214393057566423,0.8638301492329999,0.35974713069189523,0.3899587973415014
+s3,C0,0.6233766319377803,0.46975219599393386,0.8592398173888948,0.8030650340958203
+s3,C3,0.6001820597499151,0.4475995101794924,0.8687288232801034,0.8154304417640079
+s3,B_drug,0.6570506740837249,0.4990366868276549,0.8385409663489773,0.76743824219427
+s4,C0,1.1192592962060743,0.8702558909033852,0.42979664142394813,0.3981819044494988
+s4,C3,1.037974488742432,0.7760113385009042,0.5456352810489709,0.4818657824913812
+s4,B_cell,1.1306864415988833,0.8726684150271732,0.3699753395845501,0.3936498077747507

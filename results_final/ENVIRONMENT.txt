@@ -1,0 +1,210 @@
+3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]
+torch: 2.12.0
+numpy: 2.4.6
+pandas: 3.0.1
+scikit-learn: 1.8.0
+scipy: 1.17.1
+rdkit: 2026.3.6
+MISSING: shap
+
+pip freeze
+absl-py==2.4.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.3
+aiosignal==1.4.0
+alembic==1.18.4
+anaconda-anon-usage @ file:///opt/miniconda3/conda-bld/anaconda-anon-usage_1764636648062/work
+anaconda-auth @ file:///C:/miniconda3/conda-bld/anaconda-cloud-auth-split_1765839853030/work
+anaconda-cli-base @ file:///C:/miniconda3/conda-bld/anaconda-cli-base_1764888883727/work
+annotated-doc==0.0.4
+annotated-types @ file:///C:/miniconda3/conda-bld/annotated-types_1761745107361/work
+anyio==4.13.0
+archspec @ file:///home/task_175812491784513/conda-bld/archspec_1758124989039/work
+astunparse==1.6.3
+attrs==26.1.0
+audioop-lts==0.2.2
+audioread==3.1.0
+blinker==1.9.0
+boltons @ file:///C:/b/abs_e2_iokhxbp/croot/boltons_1751383740243/work
+brotlicffi @ file:///C:/miniconda3/conda-bld/brotlicffi_1764961374486/work
+certifi==2026.5.20
+cffi==2.0.0
+charset-normalizer @ file:///C:/miniconda3/conda-bld/charset-normalizer_1761744975868/work
+click==8.5.0
+colorama @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/colorama_1729036581634/work
+colorlog==6.10.1
+conda @ file:///D:/bld/conda_1772191268282/work/conda-src
+conda-anaconda-telemetry @ file:///croot/conda-anaconda-telemetry_1755883788794/work
+conda-anaconda-tos @ file:///C:/b/abs_c9yejtsx9g/croot/conda-anaconda-tos_1755123332641/work
+conda-content-trust @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/conda-content-trust_1729088072778/work
+conda-libmamba-solver @ file:///C:/miniconda3/conda-bld/conda-libmamba-solver_1764245615235/work/src
+conda-package-handling @ file:///C:/miniconda3/conda-bld/conda-package-handling_1762366515145/work
+conda_package_streaming @ file:///C:/miniconda3/conda-bld/conda-package-streaming_1762361689679/work
+contourpy==1.3.3
+cryptography @ file:///C:/miniconda3/conda-bld/cryptography-split_1761932023265/work
+cycler==0.12.1
+decorator==5.2.1
+distro @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/distro_1729059153117/work
+fastapi==0.135.2
+filelock==3.29.0
+flake8==7.3.0
+Flask==3.1.3
+Flask-SQLAlchemy==3.1.1
+flatbuffers==25.12.19
+fonttools==4.63.0
+frozendict @ file:///C:/miniconda3/conda-bld/frozendict_1761750728192/work
+frozenlist==1.8.0
+fsspec==2026.4.0
+gast==0.7.0
+google-auth==2.56.2
+google-genai==2.16.0
+google-pasta==0.2.0
+greenlet==3.5.1
+grpcio==1.78.0
+gseapy==1.3.1
+h11==0.16.0
+h5py==3.14.0
+hf-xet==1.6.0
+httpcore==1.0.9
+httpx==0.28.1
+huggingface_hub==1.33.0
+idna==3.20
+ImageHash==4.3.2
+ImageIO==2.37.3
+imageio-ffmpeg==0.6.0
+imbalanced-learn==0.14.2
+iniconfig==2.3.1
+itsdangerous==2.2.0
+jaraco.classes @ file:///C:/b/abs_6erueoob1v/croot/jaraco.classes_1755516340851/work
+jaraco.context @ file:///C:/Users/dev-admin/buildout/perseverance-python-buildout/croot/jaraco.context_1731721000658/work
+jaraco.functools @ file:///C:/b/abs_a1jv6v_pzp/croot/jaraco.functools_1740408129620/work
+Jinja2==3.1.6
+joblib==1.5.3
+jsonpatch @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/jsonpatch_1729054776004/work
+jsonpointer @ file:///C:/b/abs_73u73l7pl9/croot/jsonpointer_1753788460913/work
+keras==3.13.2
+keyring @ file:///C:/miniconda3/conda-bld/keyring_1763637203252/work
+kiwisolver==1.5.0
+lazy-loader==0.5
+libclang==18.1.1
+libmambapy @ file:///D:/bld/bld/rattler-build_libmambapy_1786125710/work/libmambapy
+librosa==0.11.0
+llvmlite==0.46.0
+Mako==1.3.12
+Markdown==3.10.2
+markdown-it-py @ file:///C:/b/abs_3espcrdl35/croot/markdown-it-py_1756299213703/work
+MarkupSafe==3.0.3
+matplotlib==3.10.9
+mccabe==0.7.0
+mdurl @ file:///C:/miniconda3/conda-bld/mdurl_1758552277768/work
+mediapipe==0.10.35
+menuinst @ file:///C:/miniconda3/conda-bld/menuinst_1765382397455/work
+ml_dtypes==0.5.4
+more-itertools @ file:///C:/miniconda3/conda-bld/more-itertools_1761121564395/work
+moviepy==2.2.1
+mpmath==1.3.0
+msgpack @ file:///C:/b/abs_4b3t4uhz3r/croot/msgpack-python_1750958631084/work
+multidict==6.9.1
+namex==0.1.0
+networkx==3.6.1
+numba==0.64.0
+numpy==2.4.6
+opencv-contrib-python==4.13.0.92
+opencv-python==4.13.0.92
+opencv-python-headless==4.13.0.92
+opt_einsum==3.4.0
+optree==0.19.0
+optuna==4.9.0
+packaging==26.2
+pandas==3.0.1
+pillow==12.2.0
+pkce @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/pkce_1729049216383/work
+platformdirs @ file:///C:/miniconda3/conda-bld/platformdirs_1762356623609/work
+pluggy==1.7.0
+pooch==1.9.0
+proglog==0.1.12
+propcache==0.5.4
+protobuf==7.34.0
+psutil==7.2.2
+PubChemPy==1.0.5
+pyarrow==26.0.1
+pyasn1==0.6.4
+pyasn1_modules==0.4.2
+pycodestyle==2.14.0
+pycosat @ file:///C:/b/abs_18nblzzn70/croot/pycosat_1736868434419/work
+pycparser==3.0
+pydantic==2.13.4
+pydantic-settings @ file:///C:/miniconda3/conda-bld/pydantic-settings_1764165236385/work
+pydantic_core==2.46.4
+pydub==0.25.1
+pyflakes==3.4.0
+Pygments @ file:///C:/miniconda3/conda-bld/pygments_1762431428918/work
+PyJWT @ file:///C:/miniconda3/conda-bld/pyjwt_1764332257117/work
+pyparsing==3.3.2
+PySocks @ file:///C:/miniconda3/conda-bld/pysocks_1761753030965/work
+pytest==9.2.0
+python-dateutil==2.9.0.post0
+python-dotenv @ file:///C:/b/abs_71cpoh9hpg/croot/python-dotenv_1745613639902/work
+python-multipart==0.0.22
+PyWavelets==1.9.0
+pywin32-ctypes @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/pywin32-ctypes_1729046491215/work
+PyYAML==6.0.3
+rdkit==2026.3.6
+readchar @ file:///C:/miniconda3/conda-bld/readchar_1760613474723/work
+regex==2026.9.29
+requests @ file:///C:/miniconda3/conda-bld/requests_1762359611326/work
+rich @ file:///C:/miniconda3/conda-bld/rich_1760375661587/work
+ruamel.yaml @ file:///C:/miniconda3/conda-bld/ruamel.yaml_1762536064547/work
+ruamel.yaml.clib @ file:///C:/miniconda3/conda-bld/ruamel.yaml.clib_1762530094515/work
+safetensors==0.8.0
+scikit-learn==1.8.0
+scipy==1.17.1
+seaborn==0.13.2
+semver @ file:///C:/miniconda3/conda-bld/semver_1761903323755/work
+setuptools==80.9.0
+shellingham @ file:///C:/miniconda3/conda-bld/shellingham_1761912227081/work
+six==1.17.0
+sklearn-compat==0.1.6
+sniffio==1.3.1
+sounddevice==0.5.5
+soundfile==0.13.1
+soxr==1.0.0
+SQLAlchemy==2.0.51
+standard-aifc==3.13.0
+standard-chunk==3.13.0
+standard-sunau==3.13.0
+starlette==1.0.0
+sympy==1.14.0
+tenacity==9.1.4
+tensorboard==2.20.0
+tensorboard-data-server==0.7.2
+tensorflow==2.21.0
+termcolor==3.3.0
+threadpoolctl==3.6.0
+tokenizers==0.23.2
+tomli @ file:///C:/b/abs_88e598m6o8/croot/tomli_1753774604115/work
+torch==2.12.0
+torch-geometric==2.8.0.post1
+torch_scatter==2.1.2+pt212cpu
+torch_sparse==0.6.18+pt212cpu
+torchaudio==2.11.0
+torchvision==0.27.0
+tqdm @ file:///C:/miniconda3/conda-bld/tqdm_1762863407729/work
+transformers==5.18.0
+truststore @ file:///C:/miniconda3/conda-bld/truststore_1762521027919/work
+typer==0.20.0
+typer-slim==0.20.0
+typing-inspection @ file:///C:/miniconda3/conda-bld/typing-inspection_1760614188477/work
+typing_extensions @ file:///C:/b/abs_ecq8gc0vbm/croot/typing_extensions_1756281142218/work
+tzdata==2025.3
+urllib3 @ file:///C:/miniconda3/conda-bld/urllib3_1765399243000/work
+uvicorn==0.42.0
+websockets==16.1.1
+Werkzeug==3.1.6
+wheel==0.45.1
+win_inet_pton @ file:///C:/miniconda3/conda-bld/win_inet_pton_1761746278300/work
+wrapt==2.1.1
+xgboost==3.2.0
+xxhash==4.0.1
+yarl==1.25.1
+zstandard @ file:///C:/miniconda3/conda-bld/zstandard_1758189089298/work

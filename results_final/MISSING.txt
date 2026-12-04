@@ -1,0 +1,14 @@
+MISSING: exact historical experiment command transcripts
+MISSING: results_ex/block_sensitivity.csv
+MISSING: results_ex/pathway_sensitivity.csv
+MISSING: results_ex/pathway_sensitivity_top20.csv
+MISSING: results_ex/drug_feature_top15.csv
+MISSING: results_ex/shap_features.csv
+MISSING: results_ex/shap_vs_perm.csv
+MISSING: results_ex/stability.csv
+MISSING: results_ex/case_studies.csv
+MISSING: results_ex/ex_summary.md
+MISSING: verifiable H4 verdict
+MISSING: results_ex/fig_block_sensitivity.png
+MISSING: results_ex/fig_pathway_top20.png
+MISSING: results_ex/fig_drug_feat_top15.png

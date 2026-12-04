@@ -1,0 +1,4 @@
+Tang & Gottlieb, Explainable drug sensitivity prediction through cancer pathway enrichment.
+https://www.nature.com/articles/s41598-021-82612-7
+Results, Model selection:
+"The result of tenfold cross validation demonstrated that FNN obtained the best performance with an MAE of 0.24 ± 0.02 and RMSE of 0.35 ± 0.02 (Table S1)."

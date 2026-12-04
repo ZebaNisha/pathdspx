@@ -1,0 +1,12 @@
+drug_1,drug_2,tanimoto_r3_2048,identical_canonical_smiles,identical_chem_vec,identical_dg_vec
+I-BET-762,OTX015,0.3813559322033898,False,False,True
+AZD5582,LCL161,0.33088235294117646,False,False,True
+Entospletinib,PRT062607,0.14084507042253522,False,False,True
+IWP-2,Wnt-C59,0.13636363636363635,False,False,True
+Buparlisib,Taselisib,0.12121212121212122,False,False,True
+AZ6102,MN-64,0.11009174311926606,False,False,True
+AZ6102,WIKI4,0.09859154929577464,False,False,True
+GSK1904529A,NVP-ADW742,0.0975609756097561,False,False,True
+Epirubicin,MIRA-1,0.08620689655172414,False,False,True
+MN-64,WIKI4,0.08403361344537816,False,False,True
+MIM1,UMI-77,0.06837606837606838,False,False,True

@@ -1,0 +1,262 @@
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:47: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.pearsonr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+E:\pathdsp-x\src\metrics.py:57: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  res = stats.spearmanr(yt, yp)
+
+=== S4 Similarity Bins (seed-averaged per drug) ===
+sim_bin  n_drugs  C0_rmse_mean  C0_rmse_std  C1_rmse_mean  C1_rmse_std  C1a_rmse_mean  C1a_rmse_std  C1b_rmse_mean  C1b_rmse_std  C3_rmse_mean  C3_rmse_std
+   <0.3      116      0.987954     0.513478      0.933999     0.522837       0.951344      0.519053       0.939689      0.514460      0.921494     0.544960
+0.3-0.5       20      0.823246     0.547297      0.752005     0.455396       0.767785      0.426409       0.762945      0.467530      0.769717     0.513606
+0.5-0.7        8      0.982129     0.642794      0.724352     0.293429       0.874124      0.464536       0.733377      0.286313      0.707358     0.229143
+   >0.7        0           NaN     0.000000           NaN     0.000000            NaN      0.000000            NaN      0.000000           NaN     0.000000
+=== Pre-registered Hypothesis Verdict ===
+H1 (s2 C3 vs C0, >= 5.0% rel reduction & 95% CI < 0): met | C0=0.9747, C3=0.8696, diff=-0.1052 (-10.79%), 95% CI=[-0.1616, -0.0467], p=4.351e-05, holm_p=1.740e-04
+H2 (s3 C3 vs C0, >= 3.0% rel reduction & 95% CI < 0): not met | C0=0.5957, C3=0.5781, diff=-0.0176 (-2.95%), 95% CI=[-0.0258, -0.0096], p=6.623e-05, holm_p=1.987e-04
+H3 (s1 C3 vs C0, C3 - C0 <= 0.01): met | C0=0.4211, C3=0.4061, diff=-0.0150 (-3.56%), 95% CI=[-0.0169, -0.0130], p=1.953e-03, holm_p=1.953e-03
+Secondary (s2 C1 vs C0, >= 5.0% rel reduction & 95% CI < 0): met | C0=0.9747, C1=0.8926, diff=-0.0821 (-8.43%), 95% CI=[-0.1248, -0.0382], p=1.569e-04, holm_p=3.139e-04

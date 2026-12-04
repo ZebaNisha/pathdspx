@@ -1,0 +1,25 @@
+=== D1: Scale Audit (ALL rows & s1 fold 0 FIT rows) ===
+ block | cols |    std_min |    std_med |    std_max | n<1e-8 |  mean|mu| |  mean_std | frac|z|>10
+  chem |  256 |   0.153660 |   0.412596 |   0.499998 |      0 |  0.268815 |  0.408211 |   0.000000
+    dg |  196 |   0.893012 |   1.026150 |   1.049742 |      0 |  0.022713 |  1.019497 |   0.000000
+   exp |  187 |   0.974553 |   1.003539 |   1.014899 |      0 |  0.008984 |  1.002965 |   0.000000
+   mut |  196 |   0.964232 |   1.002772 |   1.020507 |      0 |  0.006552 |  1.002584 |   0.000000
+   cnv |  196 |   0.987736 |   1.004234 |   1.015738 |      0 |  0.013171 |  1.003801 |   0.000000
+Overall s1 fold 0 FIT rows |z| > 10 fraction: 0.000000 (0/31509422)
+
+=== D2: Scaler Sensitivity (C0, matched settings, seed=11, tag='diag') ===
+  RunA_eps1e-8_clip10    | s1 fold=0 | rmse=0.438002 | mae=0.322286 | epochs=43 | sec=25.58
+  RunB_eps1e-12_noclip   | s1 fold=0 | rmse=0.438002 | mae=0.322286 | epochs=43 | sec=24.89
+  RunA_eps1e-8_clip10    | s2 fold=1 | rmse=1.162326 | mae=0.915286 | epochs=22 | sec=11.21
+  RunB_eps1e-12_noclip   | s2 fold=1 | rmse=1.162326 | mae=0.915286 | epochs=22 | sec=11.01
+
+=== D3: Trivial Baselines (seed=11, mean RMSE over folds) ===
+  s1 (10 folds): global_mean=1.2037 (std=0.0194) | drug_mean=0.6576 (std=0.0067) | cell_mean=1.1338 (std=0.0180) | ridge_drug_plus_cell=0.5082 (std=0.0050)
+  s2 (5 folds): global_mean=1.1981 (std=0.1349) | cell_mean=1.1201 (std=0.1435)
+  s3 (5 folds): global_mean=1.2041 (std=0.0190) | drug_mean=0.6569 (std=0.0266)
+
+=== D4: Smoke Test C0-C3 (s2 fold=0 seed=11, matched, tag='smoke') ===
+  C0: rmse=1.006876 | epochs=21 | sec_per_epoch=0.4925 | sec=10.34
+  C1: rmse=0.929420 | epochs=24 | sec_per_epoch=0.5131 | sec=12.31
+  C2: rmse=1.040082 | epochs=21 | sec_per_epoch=1.0005 | sec=21.01
+  C3: rmse=0.974399 | epochs=21 | sec_per_epoch=1.0601 | sec=22.26

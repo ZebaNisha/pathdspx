@@ -1,0 +1,64 @@
+Causal wording: summary not available.
+JQ1: not found
+I-BET-762: not found
+OTX015: not found
+RVX-208: not found
+SIDM00482: not found
+RMSE C0 s2 seed 11 fold 0: saved 1.006875727778041, matched 1.0092088530077683, absolute difference 0.0023331252297273952; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 11 fold 1: saved 1.162325919285398, matched 1.166689022408323, absolute difference 0.004363103122924983; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 11 fold 2: saved 1.316008661303958, matched 1.316008661303958, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 11 fold 3: saved 1.0132047713635275, matched 1.0132047713635275, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 11 fold 4: saved 1.271046436083432, matched 1.271046436083432, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 22 fold 0: saved 1.0024166498890328, matched 1.0024166498890328, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 22 fold 1: saved 0.8095807866860516, matched 0.8095807866860516, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 22 fold 2: saved 1.147040169157304, matched 1.147040169157304, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 22 fold 3: saved 1.262450002869683, matched 1.262450002869683, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 22 fold 4: saved 1.3682626058387306, matched 1.3682626058387306, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 33 fold 0: saved 1.2109597361078348, matched 1.2109597361078348, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 33 fold 1: saved 0.9730006720998164, matched 0.9730006720998164, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 33 fold 2: saved 0.8594715306974906, matched 0.8594715306974906, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 33 fold 3: saved 1.270028137549151, matched 1.270028137549151, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s2 seed 33 fold 4: saved 1.1120904060936996, matched 1.1120904060936996, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 11 fold 0: saved 0.9743991685620162, matched 0.974425415924104, absolute difference 2.6247362087783443e-05; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 11 fold 1: saved 0.9375016108629848, matched 0.9375026272084884, absolute difference 1.0163455036460434e-06; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 11 fold 2: saved 1.1576894408785965, matched 1.1576894994847915, absolute difference 5.860619500808184e-08; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 11 fold 3: saved 0.9079165016730394, matched 0.916864681160441, absolute difference 0.008948179487401564; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 11 fold 4: saved 1.153357573394688, matched 1.1520215150906723, absolute difference 0.0013360583040156193; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 22 fold 0: saved 0.7775436762258204, matched 0.7777333572255481, absolute difference 0.0001896809997277149; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 22 fold 1: saved 0.7611792176261943, matched 0.7580647741772162, absolute difference 0.0031144434489781547; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 22 fold 2: saved 1.2948745398720225, matched 1.2947181738019589, absolute difference 0.00015636607006364045; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 22 fold 3: saved 1.2343093213575596, matched 1.201968365103234, absolute difference 0.03234095625432554; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 22 fold 4: saved 0.937656761299981, matched 0.9402158094472142, absolute difference 0.0025590481472331783; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 33 fold 0: saved 1.1180830884529112, matched 1.1188740794164913, absolute difference 0.0007909909635801515; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 33 fold 1: saved 0.8679808874660404, matched 0.8686960243753163, absolute difference 0.0007151369092759374; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 33 fold 2: saved 0.7317589398538693, matched 0.7317589568254632, absolute difference 1.6971593908010618e-08; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 33 fold 3: saved 1.2036793963281045, matched 1.2002027097747463, absolute difference 0.003476686553358199; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s2 seed 33 fold 4: saved 1.041020408124758, matched 1.0406335003444906, absolute difference 0.00038690778026739814; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s3 seed 11 fold 0: saved 0.6357058649724701, matched 0.6357058649724701, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s3 seed 11 fold 1: saved 0.6164353926059856, matched 0.6164353926059856, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s3 seed 11 fold 2: saved 0.6059739932152206, matched 0.6059739932152206, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s3 seed 11 fold 3: saved 0.6131713284927386, matched 0.6131713284927386, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C0 s3 seed 11 fold 4: saved 0.6647046731317926, matched 0.6647046731317926, absolute difference 0.0; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s3 seed 11 fold 0: saved 0.5777665180965988, matched 0.577892411281255, absolute difference 0.00012589318465616728; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s3 seed 11 fold 1: saved 0.5975578521007641, matched 0.5953304583807921, absolute difference 0.0022273937199719374; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s3 seed 11 fold 2: saved 0.6097044799049296, matched 0.6087994465745996, absolute difference 0.0009050333303299851; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s3 seed 11 fold 3: saved 0.5858407168606872, matched 0.5843596580623767, absolute difference 0.0014810587983105084; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+RMSE C3 s3 seed 11 fold 4: saved 0.6237361696043732, matched 0.6330804424659848, absolute difference 0.009344272861611658; within 0.05: True (results_ex/runs_ex_vs_matched.csv)
+Attribution method recorded in shap_features.csv: []
+No SHAP or integrated-gradients result was produced.
+protected bytes: PASS
+five ledger checks: FAIL
+summary vs CSV and verdict: FAIL
+MISSING: results_ex/block_sensitivity.csv
+MISSING: results_ex/pathway_sensitivity.csv
+MISSING: results_ex/pathway_sensitivity_top20.csv
+MISSING: results_ex/drug_feature_top15.csv
+MISSING: results_ex/shap_features.csv
+MISSING: results_ex/shap_vs_perm.csv
+MISSING: results_ex/stability.csv
+MISSING: results_ex/case_studies.csv
+MISSING: results_ex/ex_summary.md
+MISSING: verifiable H4 verdict
+MISSING: results_ex/fig_block_sensitivity.png
+MISSING: results_ex/fig_pathway_top20.png
+MISSING: results_ex/fig_drug_feat_top15.png

@@ -1,0 +1,88 @@
+seeds:
+  - 11
+  - 22
+  - 33
+
+folds:
+  s1: 10
+  s2: 5
+  s3: 5
+  s4: 5
+
+val_fraction: 0.10
+val_seed_multiplier: 1000
+block_tol: 1.0e-12
+scaler_std_eps: 1.0e-8
+scaler_clip: 10.0
+eval_batch_size: 8192
+
+# Baseline hyperparameters updated from authors' TangYiChing/PathDSP:
+# PathDSP/myModel.py: hidden=[1000, 800, 500, 100], dropout=0.1
+# PathDSP/FNN.py: lr=0.0004, weight_decay=1e-5, batch_size=12, epoch=800, patience=30
+# Loss set to mse per TASK S5 (FNN.py uses RMSELoss = sqrt(MSE + 1e-6)).
+baseline:
+  hidden:
+    - 1000
+    - 800
+    - 500
+    - 100
+  dropout: 0.1
+  lr: 0.0004
+  weight_decay: 0.00001
+  batch: 12
+  max_epochs: 800
+  patience: 30
+  loss: mse
+
+x_model:
+  enc_dim: 128
+  drug_dropout: 0.3
+  dropout: 0.2
+  head_hidden:
+    - 256
+    - 64
+  lr: 0.001
+  weight_decay: 0.0001
+  batch: 128
+  max_epochs: 300
+  patience: 20
+  loss: huber
+  huber_delta: 1.0
+
+paths:
+  data_raw: data/raw
+  processed: data/processed
+  results: results
+
+drug_feats:
+  pubchem_sleep_sec: 0.3
+  maccs_start_bit: 1
+  maccs_num_bits: 167
+  morgan_nbits: 256
+  morgan_radii:
+    - 1
+    - 2
+    - 3
+
+stats:
+  bootstrap_resamples: 2000
+  bootstrap_seed: 0
+  min_group_rows: 10
+  ridge_alpha: 1.0
+  fig_dpi: 300
+  h1_rel_threshold_pct: 5.0
+  h2_rel_threshold_pct: 3.0
+  h3_abs_diff_max: 0.01
+  sim_morgan_radius: 3
+  sim_morgan_nbits: 2048
+  sim_bins:
+    - 0.0
+    - 0.3
+    - 0.5
+    - 0.7
+    - 1.01
+  sim_bin_labels:
+    - "<0.3"
+    - "0.3-0.5"
+    - "0.5-0.7"
+    - ">0.7"
