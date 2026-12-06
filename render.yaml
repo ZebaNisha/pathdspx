@@ -33,15 +33,9 @@ services:
       - key: MKL_NUM_THREADS
         value: "1"
       - key: PATHDSP_CORS_ORIGINS
-        fromService:
-          type: web
-          name: pathdspx-web
-          property: url
+        sync: false
       - key: PATHDSP_FRONTEND_URL
-        fromService:
-          type: web
-          name: pathdspx-web
-          property: url
+        sync: false
 
   # 2. React + Vite Frontend (Static Site, Free tier)
   # Uses Render rewrite rules so /api/* and /health* stay same-origin (preserving SameSite=lax cookies).
