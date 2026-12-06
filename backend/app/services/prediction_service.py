@@ -40,7 +40,11 @@ class PredictionService:
             cell_store_path=settings.cell_store_path,
             metadata_path=settings.metadata_path,
         )
-        self.model_loader = ModelLoader(settings.model_path)
+        self.model_loader = ModelLoader(
+            settings.model_path,
+            model_url=settings.model_url,
+            model_sha256=settings.model_sha256,
+        )
         self.explainer = ModelExplainer(ig_steps=50)
         self.demo_predictor = DemoPredictor()
         self.checkpoint: LoadedCheckpoint | None = None

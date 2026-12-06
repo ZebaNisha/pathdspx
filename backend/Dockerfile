@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir --no-deps --index-url https://download.pytorch.or
 
 COPY backend/app /app/backend/app
 COPY backend/data/*_store.parquet backend/data/metadata.json /app/backend/data/
-RUN chown -R pathdsp:pathdsp /app
+RUN mkdir -p /app/models && chown -R pathdsp:pathdsp /app
 
 USER pathdsp
 
@@ -26,7 +26,7 @@ ENV PATHDSP_DATABASE_PATH=/app/backend/data/predictions.db
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)" || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.getenv(\"PORT\", \"8000\")}/health/ready', timeout=3)" || exit 1
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --proxy-headers"]

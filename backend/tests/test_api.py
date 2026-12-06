@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import io
 import sys
+import urllib.request
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -198,3 +201,46 @@ def test_session_and_password_reset(tmp_path: Path) -> None:
         old_session = client.cookies.get("pathdspx_session")
         assert client.post("/api/v1/auth/logout", headers={"X-CSRF-Token": login.json()["csrf_token"]}).status_code == 200
         assert client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {old_session}"}).status_code == 401
+
+
+def test_model_loader_remote_sha256_verification(tmp_path: Path, monkeypatch) -> None:
+    """ModelLoader must download HTTPS artifacts only when SHA-256 matches, never loading unverified files."""
+    from app.ml.model_loader import ModelLoader
+
+    real_ckpt = BACKEND_ROOT.parent / "results_ex" / "models" / "C3_s2_11_f0.pt"
+    ckpt_bytes = real_ckpt.read_bytes()
+    real_sha = hashlib.sha256(ckpt_bytes).hexdigest()
+
+    class _FakeResp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            self.close()
+
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout=60, context=None: _FakeResp(ckpt_bytes))
+
+    # Reject non-HTTPS URLs
+    bad_scheme = ModelLoader(tmp_path / "bad_scheme.pt", model_url="http://example.com/model.pt", model_sha256=real_sha)
+    assert bad_scheme.load() is None
+    assert "https://" in (bad_scheme.load_error or "")
+
+    # Reject missing SHA-256
+    no_sha = ModelLoader(tmp_path / "no_sha.pt", model_url="https://example.com/model.pt", model_sha256=None)
+    assert no_sha.load() is None
+    assert "PATHDSP_MODEL_SHA256" in (no_sha.load_error or "")
+
+    # Reject SHA-256 mismatch and keep target absent
+    mismatch_target = tmp_path / "mismatch.pt"
+    bad_hash = ModelLoader(mismatch_target, model_url="https://example.com/model.pt", model_sha256="0" * 64)
+    assert bad_hash.load() is None
+    assert "SHA-256 mismatch" in (bad_hash.load_error or "")
+    assert not mismatch_target.exists()
+
+    # Accept verified HTTPS download and load real C3 checkpoint
+    ok_target = tmp_path / "nested" / "C3_s2_11_f0.pt"
+    ok_loader = ModelLoader(ok_target, model_url="https://example.com/C3_s2_11_f0.pt", model_sha256=real_sha)
+    loaded = ok_loader.load()
+    assert loaded is not None
+    assert loaded.config_name == "C3"
+    assert ok_target.is_file()

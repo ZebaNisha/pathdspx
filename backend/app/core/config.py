@@ -40,6 +40,8 @@ class Settings:
     frontend_base_url: str
     rate_limit_auth_requests: int
     rate_limit_auth_window_seconds: int
+    model_url: str | None = None
+    model_sha256: str | None = None
 
 
 def _parse_origins(raw: str) -> tuple[str, ...]:
@@ -122,4 +124,6 @@ def get_settings() -> Settings:
         frontend_base_url=os.getenv("PATHDSP_FRONTEND_URL", "http://localhost:5173"),
         rate_limit_auth_requests=int(os.getenv("PATHDSP_AUTH_RATE_LIMIT", "10")),
         rate_limit_auth_window_seconds=int(os.getenv("PATHDSP_AUTH_RATE_WINDOW", "60")),
+        model_url=(os.getenv("PATHDSP_MODEL_URL") or "").strip() or None,
+        model_sha256=(os.getenv("PATHDSP_MODEL_SHA256") or "").strip().lower() or None,
     )

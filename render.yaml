@@ -1,0 +1,70 @@
+services:
+  # 1. FastAPI + C3 PyTorch / SHAP Inference Backend (Docker Web Service, Free tier)
+  - type: web
+    name: pathdspx-api
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PATHDSP_ENV
+        value: production
+      - key: PATHDSP_MODEL_MODE
+        value: real
+      - key: PATHDSP_MODEL_PATH
+        value: /app/models/C3_s2_11_f0.pt
+      - key: PATHDSP_MODEL_URL
+        sync: false
+      - key: PATHDSP_MODEL_SHA256
+        value: df4bbf9821423b83ea5fc4028e0b7561ba05f32109874f2b8a0484bb815a7303
+      - key: DATABASE_URL
+        sync: false
+      - key: PATHDSP_JWT_SECRET
+        generateValue: true
+      - key: PATHDSP_COOKIE_SECURE
+        value: "true"
+      - key: PATHDSP_COOKIE_SAMESITE
+        value: lax
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
+      - key: PATHDSP_CORS_ORIGINS
+        fromService:
+          type: web
+          name: pathdspx-web
+          property: url
+      - key: PATHDSP_FRONTEND_URL
+        fromService:
+          type: web
+          name: pathdspx-web
+          property: url
+
+  # 2. React + Vite Frontend (Static Site, Free tier)
+  # Uses Render rewrite rules so /api/* and /health* stay same-origin (preserving SameSite=lax cookies).
+  # Note: If Render appends a suffix to your API hostname (e.g., pathdspx-api-xxxx.onrender.com),
+  # update the three rewrite destinations in Render Dashboard -> pathdspx-web -> Redirects/Rewrites.
+  - type: web
+    name: pathdspx-web
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: ""
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://pathdspx-api.onrender.com/api/*
+      - type: rewrite
+        source: /health
+        destination: https://pathdspx-api.onrender.com/health
+      - type: rewrite
+        source: /health/*
+        destination: https://pathdspx-api.onrender.com/health/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
