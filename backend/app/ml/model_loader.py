@@ -68,6 +68,10 @@ class ModelLoader:
 
             model.load_state_dict(ckpt["model_state_dict"])
             model.eval()
+            for key in ("scaler_mean", "scaler_std"):
+                values = np.asarray(ckpt[key])
+                if values.shape != (sum(dims.values()),) or not np.isfinite(values).all():
+                    raise ValueError(f"Invalid checkpoint {key}")
 
             self.loaded = LoadedCheckpoint(
                 config_name=cfg_name,

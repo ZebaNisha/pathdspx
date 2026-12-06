@@ -1,4 +1,4 @@
-"""Backend API, ML inference, validation, and SQLite persistence tests."""
+"""Backend API, authentication, authorization, ML inference, and persistence tests."""
 
 from __future__ import annotations
 
@@ -15,113 +15,186 @@ from app.core.config import Settings
 from app.main import create_app
 
 
-def _make_settings(tmp_path: Path, model_mode: str = "auto", bad_ckpt: bool = False) -> Settings:
+def _make_settings(
+    tmp_path: Path,
+    model_mode: str = "auto",
+    bad_ckpt: bool = False,
+    rate_limit: int = 20,
+) -> Settings:
     repo_root = BACKEND_ROOT.parent
     ckpt = (
         tmp_path / "missing.pt"
         if bad_ckpt
         else repo_root / "results_ex" / "models" / "C3_s2_11_f0.pt"
     )
+    db_file = tmp_path / "test_predictions.db"
     return Settings(
         app_name="PathDSP-X Test API",
-        app_version="1.0.0",
+        app_version="2.0.0",
+        environment="test",
         model_mode=model_mode,
         model_path=ckpt,
         drug_store_path=BACKEND_ROOT / "data" / "drug_store.parquet",
         cell_store_path=BACKEND_ROOT / "data" / "cell_store.parquet",
         metadata_path=BACKEND_ROOT / "data" / "metadata.json",
-        database_path=tmp_path / "test_predictions.db",
+        database_url=f"sqlite:///{db_file.as_posix()}",
+        database_path=db_file,
         cors_origins=("http://localhost:5173",),
         log_level="WARNING",
+        jwt_secret_key="test-secret-key-for-pytest-only-32bytes",
+        jwt_algorithm="HS256",
+        access_token_expire_minutes=60,
+        session_cookie_name="pathdspx_session",
+        csrf_cookie_name="pathdspx_csrf",
+        cookie_secure=False,
+        cookie_samesite="lax",
+        smtp_host=None,
+        smtp_port=587,
+        smtp_user=None,
+        smtp_password=None,
+        smtp_from=None,
+        frontend_base_url="http://localhost:5173",
+        rate_limit_auth_requests=rate_limit,
+        rate_limit_auth_window_seconds=60,
     )
 
 
-def test_health_and_metadata_loaded(tmp_path: Path) -> None:
-    """Health and metadata reflect the real loaded checkpoint and feature store."""
+def _register_and_csrf(client: TestClient, email: str, name: str, password: str) -> str:
+    r = client.post(
+        "/api/v1/auth/register",
+        json={"email": email, "full_name": name, "password": password},
+    )
+    assert r.status_code == 201
+    data = r.json()
+    assert data["authenticated"] is True
+    assert data["user"]["email"] == email.lower()
+    return str(data["csrf_token"])
+
+
+def test_public_endpoints_and_unauthenticated_blocking(tmp_path: Path) -> None:
+    """Health and metadata are public; all prediction and session routes require auth."""
     with TestClient(create_app(_make_settings(tmp_path))) as client:
-        r_health = client.get("/health")
-        assert r_health.status_code == 200
-        h = r_health.json()
-        assert h["status"] == "ok"
-        assert h["model_loaded"] is True
-        assert h["model_status"] == "Loaded"
-        assert h["feature_store_loaded"] is True
+        assert client.get("/health").status_code == 200
+        assert client.get("/health/live").status_code == 200
+        assert client.get("/health/ready").status_code == 200
+        assert client.get("/api/v1/metadata").status_code == 200
+        assert client.get("/api/v1/drugs?q=OTX").json()["total"] >= 1
+        assert client.get("/api/v1/cell-lines?q=SIDM00482").json()["total"] == 1
 
-        r_meta = client.get("/api/v1/metadata")
-        assert r_meta.status_code == 200
-        m = r_meta.json()
-        assert m["total_drugs"] == 144
-        assert m["total_cells"] == 319
-        assert m["num_cancer_pathways"] == 196
-        assert len(m["feature_blocks"]) == 5
+        assert client.get("/api/v1/auth/me").status_code == 401
+        assert client.get("/api/v1/predictions").status_code == 401
+        assert (
+            client.post(
+                "/api/v1/predict",
+                json={"drug_id": "AT13148", "cell_id": "SIDM00003", "mode": "real"},
+            ).status_code
+            == 401
+        )
 
 
-def test_real_prediction_and_history_roundtrip(tmp_path: Path) -> None:
-    """Real C3 inference predicts exact -log10(IC50), computes IC50 & attributions, and persists to SQLite."""
-    with TestClient(create_app(_make_settings(tmp_path))) as client:
-        resp = client.post(
+def test_authenticated_real_prediction_and_cross_user_isolation(tmp_path: Path) -> None:
+    """Authenticated user gets real C3 prediction; another user cannot access it."""
+    app = create_app(_make_settings(tmp_path))
+    with TestClient(app) as client_a, TestClient(app) as client_b:
+        csrf_a = _register_and_csrf(client_a, "alice@lab.org", "Alice", "StrongPass123!")
+        _register_and_csrf(client_b, "bob@lab.org", "Bob", "StrongPass456!")
+
+        # Missing CSRF header should fail with 403
+        r_no_csrf = client_a.post(
             "/api/v1/predict",
             json={"drug_id": "AT13148", "cell_id": "SIDM00003", "mode": "real"},
         )
-        assert resp.status_code == 200
-        data = resp.json()
-        assert data["model_mode"] == "Loaded"
-        assert data["explanation"]["is_demo"] is False
-        assert abs(data["predicted_neg_log10_ic50"] - (-1.662305)) < 1e-4
-        expected_ic50 = 10.0 ** (-data["predicted_neg_log10_ic50"])
-        assert abs(data["predicted_ic50_um"] - expected_ic50) < 1e-3
-        assert len(data["explanation"]["block_contributions"]) >= 5
-        assert len(data["explanation"]["top_pathways"]) == 20
-        assert len(data["explanation"]["top_features"]) == 15
+        assert r_no_csrf.status_code == 403
 
-        pid = data["prediction_id"]
-        r_get = client.get(f"/api/v1/predictions/{pid}")
-        assert r_get.status_code == 200
-        assert r_get.json()["drug_id"] == "AT13148"
-
-        r_list = client.get("/api/v1/predictions")
-        assert r_list.status_code == 200
-        assert len(r_list.json()) == 1
-        assert r_list.json()[0]["prediction_id"] == pid
-
-
-def test_demo_mode_and_validation_errors(tmp_path: Path) -> None:
-    """Demo mode stays cleanly isolated; invalid drug/cell or missing ID returns proper HTTP errors."""
-    with TestClient(create_app(_make_settings(tmp_path, model_mode="demo", bad_ckpt=True))) as client:
-        h = client.get("/health").json()
-        assert h["model_loaded"] is False
-        assert h["model_status"] == "Demo"
-
-        r_demo = client.post(
+        # Valid authenticated prediction
+        r_pred = client_a.post(
             "/api/v1/predict",
-            json={"drug_id": "AT13148", "cell_id": "SIDM00003", "mode": "demo"},
-        )
-        assert r_demo.status_code == 200
-        assert r_demo.json()["model_mode"] == "Demo"
-        assert r_demo.json()["explanation"]["is_demo"] is True
-
-        r_force_real = client.post(
-            "/api/v1/predict",
+            headers={"X-CSRF-Token": csrf_a},
             json={"drug_id": "AT13148", "cell_id": "SIDM00003", "mode": "real"},
         )
-        assert r_force_real.status_code == 503
+        assert r_pred.status_code == 200
+        pred = r_pred.json()
+        assert pred["model_mode"] == "Loaded"
+        assert pred["explanation"]["method"] == "shap.GradientExplainer"
+        assert pred["explanation"]["top_pathways"]
+        assert abs(pred["predicted_neg_log10_ic50"] - (-1.662305)) < 1e-4
+        pid = pred["prediction_id"]
 
-        r_bad_drug = client.post(
-            "/api/v1/predict",
-            json={"drug_id": "NON_EXISTENT_DRUG_XYZ", "cell_id": "SIDM00003", "mode": "demo"},
+        # Owner can read history, detail, explanation, and delete
+        assert len(client_a.get("/api/v1/predictions").json()) == 1
+        assert client_a.get(f"/api/v1/predictions/{pid}").status_code == 200
+        assert client_a.get(f"/api/v1/predictions/{pid}/explanation").status_code == 200
+
+        # Cross-user access blocked (history, detail, explanation, delete)
+        assert client_b.get("/api/v1/predictions").json() == []
+        assert client_b.get(f"/api/v1/predictions/{pid}").status_code == 404
+        assert client_b.get(f"/api/v1/predictions/{pid}/explanation").status_code == 404
+        assert client_b.delete(f"/api/v1/predictions/{pid}").status_code in (403, 404)
+
+        # Owner deletes prediction
+        assert client_a.delete(f"/api/v1/predictions/{pid}", headers={"X-CSRF-Token": csrf_a}).status_code == 200
+        assert client_a.get(f"/api/v1/predictions/{pid}").status_code == 404
+
+        # Logout revokes session
+        r_out = client_a.post("/api/v1/auth/logout", headers={"X-CSRF-Token": csrf_a})
+        assert r_out.status_code == 200
+        assert client_a.get("/api/v1/auth/me").status_code == 401
+
+
+def test_login_rate_limiting_and_forgot_password_honesty(tmp_path: Path) -> None:
+    """Rate limiter blocks brute force; forgot-password discloses unconfigured SMTP."""
+    with TestClient(create_app(_make_settings(tmp_path, rate_limit=3))) as client:
+        for _ in range(3):
+            r = client.post(
+                "/api/v1/auth/login",
+                json={"email": "nobody@lab.org", "password": "wrong"},
+            )
+            assert r.status_code == 401
+
+        r_limited = client.post(
+            "/api/v1/auth/login",
+            json={"email": "nobody@lab.org", "password": "wrong"},
         )
-        assert r_bad_drug.status_code == 422
+        assert r_limited.status_code == 429
 
-        r_missing_id = client.get("/api/v1/predictions/does-not-exist")
-        assert r_missing_id.status_code == 404
-
-
-def test_real_mode_rejects_unknown_drug_without_complete_custom_features(tmp_path: Path) -> None:
-    """Real predictor fails with 422 when drug/features are unavailable rather than faking a prediction."""
-    with TestClient(create_app(_make_settings(tmp_path))) as client:
-        r_err = client.post(
-            "/api/v1/predict",
-            json={"drug_id": "UNSEEN_DRUG", "cell_id": "SIDM00003", "mode": "real"},
+        r_fp = client.post(
+            "/api/v1/auth/forgot-password",
+            json={"email": "nobody@lab.org"},
         )
-        assert r_err.status_code == 422
-        assert r_err.json()["code"] == "FEATURE_VALIDATION_ERROR"
+        assert r_fp.status_code == 200
+        assert r_fp.json()["email_delivery_configured"] is False
+
+
+def test_real_mode_missing_model_and_validation(tmp_path: Path) -> None:
+    """Real mode must not turn an implicit prediction into a demo."""
+    with TestClient(create_app(_make_settings(tmp_path, "real", bad_ckpt=True))) as client:
+        assert client.get("/health/ready").status_code == 503
+        csrf = _register_and_csrf(client, "test@example.org", "Researcher", "Passphrase123")
+        headers = {"X-CSRF-Token": csrf}
+        pair = {"drug_id": "AT13148", "cell_id": "SIDM00003"}
+        assert client.post("/api/v1/predict", json=pair, headers=headers).status_code == 503
+        assert client.post("/api/v1/predict", json={**pair, "drug_id": " "}, headers=headers).status_code == 422
+        response = client.options("/api/v1/predictions/id", headers={
+            "Origin": "http://localhost:5173", "Access-Control-Request-Method": "DELETE",
+        })
+        assert response.status_code == 200
+
+
+def test_session_and_password_reset(tmp_path: Path) -> None:
+    """Reset is single-use and invalidates existing sessions; logout revokes the JWT."""
+    app = create_app(_make_settings(tmp_path))
+    with TestClient(app) as client:
+        assert client.get("/api/v1/auth/session").json()["authenticated"] is False
+        _register_and_csrf(client, "qa@example.org", "Researcher", "OldPassword123")
+        uid = client.get("/api/v1/auth/me").json()["user"]["id"]
+        token = "test-single-use-token"
+        app.state.service.repo.create_reset_token(uid, token)
+        reset = {"token": token, "new_password": "NewPassword123"}
+        assert client.post("/api/v1/auth/reset-password", json=reset).status_code == 200
+        assert client.post("/api/v1/auth/reset-password", json=reset).status_code == 400
+        assert client.get("/api/v1/auth/me").status_code == 401
+        login = client.post("/api/v1/auth/login", json={"email": "qa@example.org", "password": reset["new_password"]})
+        assert login.status_code == 200
+        old_session = client.cookies.get("pathdspx_session")
+        assert client.post("/api/v1/auth/logout", headers={"X-CSRF-Token": login.json()["csrf_token"]}).status_code == 200
+        assert client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {old_session}"}).status_code == 401

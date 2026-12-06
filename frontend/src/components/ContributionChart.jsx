@@ -33,10 +33,19 @@ export function ContributionChart({
         return (
           <div
             key={`${label}-${item.block || idx}`}
+            role={onSelect ? "button" : undefined}
+            tabIndex={onSelect ? 0 : undefined}
+            aria-pressed={onSelect ? Boolean(isSelected) : undefined}
+            onKeyDown={event => {
+              if (onSelect && (event.key === "Enter" || event.key === " ")) {
+                event.preventDefault();
+                onSelect(item);
+              }
+            }}
             onClick={() => onSelect && onSelect(item)}
             style={{
               display: "grid",
-              gridTemplateColumns: "minmax(150px, 240px) 1fr 84px",
+              gridTemplateColumns: "minmax(0, 2fr) minmax(24px, 3fr) auto",
               alignItems: "center",
               gap: "12px",
               padding: "6px 8px",

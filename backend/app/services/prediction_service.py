@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import logging
-from pathlib import Path
+from threading import BoundedSemaphore
 from typing import Any
 
 import numpy as np
 
 from app.core.config import Settings
 from app.core.errors import ModelUnavailableError, PredictionNotFoundError
-from app.database.db import PredictionRepository
+from app.database.db import DatabaseManager
 from app.ml.demo_predictor import DemoPredictor
 from app.ml.explainer import ModelExplainer, strip_pathway_prefix
 from app.ml.feature_processor import FeatureProcessor
@@ -33,7 +33,8 @@ class PredictionService:
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
-        self.repo = PredictionRepository(settings.database_path)
+        self.inference_slot = BoundedSemaphore(1)
+        self.repo = DatabaseManager(settings.database_url, settings.database_path)
         self.feature_processor = FeatureProcessor(
             drug_store_path=settings.drug_store_path,
             cell_store_path=settings.cell_store_path,
@@ -54,6 +55,12 @@ class PredictionService:
         if self.settings.model_mode != "demo":
             self.checkpoint = self.model_loader.load()
             if self.checkpoint is not None:
+                if self.feature_processor.loaded:
+                    _, labels = self.feature_processor._ordered_columns(self.checkpoint.config_name)
+                    dims = {key: labels.count(key) for key in ("dg", "exp", "mut", "cnv")}
+                    dims["drug"] = sum(labels.count(key) for key in ("chem", "maccs", "desc"))
+                    if dims != self.checkpoint.dims:
+                        raise ValueError("Feature-store block dimensions differ from checkpoint.")
                 self.real_predictor = RealPredictor(
                     checkpoint=self.checkpoint,
                     feature_processor=self.feature_processor,
@@ -96,18 +103,23 @@ class PredictionService:
         )
 
     def get_health(self) -> HealthResponse:
-        model_name = (
-            f"{self.checkpoint.config_name}_{self.checkpoint.protocol}_s{self.checkpoint.seed}_f{self.checkpoint.fold}"
-            if self.is_real_ready and self.checkpoint is not None
-            else "DEMO_MODE"
-        )
+        status = "Demo"
+        model_name = "DEMO_MODE"
+        attribution = "demonstration_placeholder"
+        if self.is_real_ready and self.checkpoint is not None:
+            status = "Loaded"
+            checkpoint = self.checkpoint
+            model_name = f"{checkpoint.config_name}_{checkpoint.protocol}_s{checkpoint.seed}_f{checkpoint.fold}"
+            attribution = self.explainer.backend_name
+        elif self.settings.model_mode == "real":
+            status = model_name = attribution = "Unavailable"
         return HealthResponse(
             status="ok",
             model_loaded=self.is_real_ready,
-            model_status="Loaded" if self.is_real_ready else "Demo",
+            model_status=status,
             model_name=model_name,
             feature_store_loaded=self.feature_processor.loaded,
-            attribution_backend=self.explainer.backend_name if self.is_real_ready else "demonstration_placeholder",
+            attribution_backend=attribution,
         )
 
     def get_metadata(self) -> MetadataResponse:
@@ -117,9 +129,10 @@ class PredictionService:
             FeatureBlockInfo(
                 name="CHEM",
                 label="Chemical Structure (Morgan + Keys/Desc)",
-                count=int(fb.get("chem", 256)) + int(fb.get("maccs", 0)) + int(fb.get("desc", 0)),
+                count=(self.checkpoint.dims["drug"] if self.checkpoint else
+                       int(fb.get("chem", 256)) + int(fb.get("maccs", 0)) + int(fb.get("desc", 0))),
                 entity="drug",
-                description="Morgan 256-bit fingerprints augmented with MACCS structural keys (167) and RDKit 2D descriptors (176) in C3.",
+                description="Morgan fingerprints augmented with retained MACCS structural keys and RDKit 2D descriptors in C3.",
             ),
             FeatureBlockInfo(
                 name="DG-Net",
@@ -151,13 +164,14 @@ class PredictionService:
             ),
         ]
         total_features = sum(b.count for b in block_infos)
+        health = self.get_health()
         return MetadataResponse(
             project_name="PathDSP",
-            model_status="Loaded" if self.is_real_ready else "Demo",
+            model_status=health.model_status,
             model_name=(
                 f"{self.checkpoint.config_name} (PathDSP-X)"
                 if self.is_real_ready and self.checkpoint is not None
-                else "Demo Placeholder"
+                else health.model_name
             ),
             checkpoint_config=self.checkpoint.config_name if self.checkpoint is not None else None,
             supported_drugs=list(meta.get("drugs", [])),
@@ -176,15 +190,17 @@ class PredictionService:
             },
         )
 
-    def predict(self, req: PredictRequest) -> PredictionResponse:
+    def predict(self, req: PredictRequest, user_id: str) -> PredictionResponse:
         """Route prediction to real PyTorch model or explicit demo fallback, and persist to DB."""
         drug_id = req.drug_id.strip()
         cell_id = req.cell_id.strip()
 
         use_real: bool
         if req.mode == "demo":
+            if self.settings.environment == "production":
+                raise ModelUnavailableError("Demo predictions are disabled in production.")
             use_real = False
-        elif req.mode == "real":
+        elif req.mode == "real" or self.settings.model_mode == "real":
             if not self.is_real_ready:
                 raise ModelUnavailableError(
                     "Real PyTorch model checkpoint or feature stores are not loaded."
@@ -194,12 +210,17 @@ class PredictionService:
             use_real = self.is_real_ready
 
         if use_real and self.real_predictor is not None:
-            result = self.real_predictor.predict(
-                drug_id=drug_id,
-                cell_id=cell_id,
-                custom_features=req.custom_features,
-                global_pathways=self.global_pathways,
-            )
+            if not self.inference_slot.acquire(timeout=2):
+                raise ModelUnavailableError("Inference is busy. Retry shortly.")
+            try:
+                result = self.real_predictor.predict(
+                    drug_id=drug_id,
+                    cell_id=cell_id,
+                    custom_features=req.custom_features,
+                    global_pathways=self.global_pathways,
+                )
+            finally:
+                self.inference_slot.release()
         else:
             meta = self.feature_processor.metadata
             ref_stats = {
@@ -214,15 +235,29 @@ class PredictionService:
                 ref_stats=ref_stats,
             )
 
-        self.repo.save(result.model_dump())
+        self.repo.save_prediction(user_id=user_id, record=result.model_dump())
         return result
 
-    def get_prediction(self, prediction_id: str) -> PredictionResponse:
-        data = self.repo.get(prediction_id)
+    def get_prediction(self, prediction_id: str, user_id: str) -> PredictionResponse:
+        data = self.repo.get_prediction_for_user(prediction_id, user_id=user_id)
         if data is None:
             raise PredictionNotFoundError(prediction_id)
         return PredictionResponse.model_validate(data)
 
-    def list_predictions(self, limit: int = 25) -> list[PredictionRecordSummary]:
-        rows = self.repo.list_recent(limit=limit)
+    def get_explanation(self, prediction_id: str, user_id: str) -> Any:
+        from app.schemas.prediction import ExplanationPayload
+
+        data = self.repo.get_explanation_for_user(prediction_id, user_id=user_id)
+        if data is None:
+            raise PredictionNotFoundError(prediction_id)
+        return ExplanationPayload.model_validate(data)
+
+    def delete_prediction(self, prediction_id: str, user_id: str) -> None:
+        deleted = self.repo.delete_prediction_for_user(prediction_id, user_id=user_id)
+        if not deleted:
+            raise PredictionNotFoundError(prediction_id)
+        self.repo.record_audit_event("prediction_deleted", user_id=user_id, metadata={"prediction_id": prediction_id})
+
+    def list_predictions(self, user_id: str, limit: int = 25) -> list[PredictionRecordSummary]:
+        rows = self.repo.list_predictions_for_user(user_id=user_id, limit=limit)
         return [PredictionRecordSummary.model_validate(row) for row in rows]

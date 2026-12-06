@@ -27,3 +27,18 @@ node_modules/
 # Working copies of explainability outputs; the release is in results_final/.
 /results_ex/*.log
 /results_ex/preds/
+
+# OS, editor, and test coverage artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Local presentation and reference documents
+*.pdf
+*.ppt
+*.pptx

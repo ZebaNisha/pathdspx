@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 
 class HealthResponse(BaseModel):
@@ -11,7 +11,7 @@ class HealthResponse(BaseModel):
 
     status: Literal["ok"]
     model_loaded: bool
-    model_status: Literal["Loaded", "Demo"]
+    model_status: Literal["Loaded", "Demo", "Unavailable"]
     model_name: str
     feature_store_loaded: bool
     attribution_backend: str
@@ -31,7 +31,7 @@ class MetadataResponse(BaseModel):
     """Supported drugs, cell lines, pathways, and model metadata."""
 
     project_name: str
-    model_status: Literal["Loaded", "Demo"]
+    model_status: Literal["Loaded", "Demo", "Unavailable"]
     model_name: str
     checkpoint_config: str | None
     supported_drugs: list[str]
@@ -48,11 +48,13 @@ class MetadataResponse(BaseModel):
 class PredictRequest(BaseModel):
     """Prediction request accepting drug ID, cell line ID, and optional feature overrides."""
 
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     drug_id: str = Field(..., min_length=1, max_length=128)
     cell_id: str = Field(..., min_length=1, max_length=128)
     mode: Literal["auto", "real", "demo"] = "auto"
-    custom_features: dict[str, float] | None = Field(
+    custom_features: dict[str, FiniteFloat] | None = Field(
         default=None,
+        max_length=2000,
         description="Optional custom molecular/omics feature dictionary overriding store lookup.",
     )
 
@@ -95,7 +97,9 @@ class ExplanationPayload(BaseModel):
     """Explanation metadata and breakdown for a single prediction."""
 
     is_demo: bool
+    status: Literal["available", "failed", "demo"] = "available"
     method: str
+    error_detail: str | None = None
     caveat: str
     block_contributions: list[BlockContribution]
     top_pathways: list[PathwayContribution]
@@ -125,6 +129,8 @@ class PredictionResponse(BaseModel):
     model_name: str
     interpretation: SensitivityInterpretation
     explanation: ExplanationPayload
+    inference_ms: float | None = None
+    explanation_ms: float | None = None
     created_at: str
 
 

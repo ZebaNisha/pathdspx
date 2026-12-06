@@ -1,35 +1,35 @@
-# PathDSP-X Web Workbench (Frontend + Backend)
+# Native development and testing
 
-## Architecture Overview
-- **Backend (`backend/`)**: Modular FastAPI service exposing `/health`, `/api/v1/metadata`, `/api/v1/predict`, `/api/v1/predictions`, and `/api/v1/predictions/{prediction_id}`, backed by SQLite (`backend/data/predictions.db`), strict Pydantic schemas, compact molecular/omics feature stores (`backend/data/drug_store.parquet`, `backend/data/cell_store.parquet`), trained PyTorch `PathDSPX` (`C3_s2_11_f0.pt`) inference, 50-step Integrated Gradients (or `shap.GradientExplainer` when `shap` is installed), and an isolated Demo Mode fallback.
-- **Frontend (`frontend/`)**: Responsive React + Vite scientific research dashboard with five views: **Dashboard**, **Drug Sensitivity Prediction** (searchable drug/cell selectors, inference mode selector, optional JSON custom feature overrides), **Prediction Results**, **Explainability Explorer**, and **About Project**.
+Run in PowerShell from the repository root. Use a fresh Python 3.12 environment; the system Conda installation on the audit machine had conflicting OpenMP runtimes. Do not suppress duplicate-runtime errors.
 
-## Local Setup & Execution
-
-### 1. Start the Backend (FastAPI + Swagger UI)
 ```powershell
-cd e:\pathdsp-x\backend
-pip install -r requirements.txt
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r backend/requirements.txt -r requirements.txt
+.\.venv\Scripts\python -m pip check
+$env:PATHDSP_MODEL_MODE = 'real'
+.\.venv\Scripts\python -m uvicorn app.main:app --app-dir backend --port 8000
 ```
-- Swagger Docs: http://127.0.0.1:8000/docs
-- Health Check: http://127.0.0.1:8000/health
 
-### 2. Start the Frontend (React + Vite)
+The native service reads process environment variables, defaults to SQLite in `backend/data/`, and locates the feature stores and checkpoint relative to the code. For frontend development, in another terminal:
+
 ```powershell
-cd e:\pathdsp-x\frontend
-npm install
+cd frontend
+npm ci
 npm run dev
 ```
-- Web UI: http://localhost:5173
 
-## Running Automated Tests
+Open `http://localhost:5173`. Vite proxies `/api` and `/health` to port 8000. Register or sign in, choose **Predict**, select the drug and cell line, and submit. Results show the prediction scale, converted IC50, attribution method, interactive pathways, and modality shares. Open **History** to retrieve the saved result. SMTP is optional; without it recovery reports that delivery is unavailable.
+
+## Checks
+
 ```powershell
-cd e:\pathdsp-x
-python -m pytest backend/tests/test_api.py -q
+# Repository root, after installing the dependencies above
+$env:OMP_NUM_THREADS = '1'
+.\.venv\Scripts\python -m pytest -q
+cd frontend
+npm ci
+npm audit
+npm run build
 ```
 
-## Docker Compose Deployment
-```powershell
-docker compose up --build
-```
+The API regression uses the local trained C3 checkpoint, a temporary database, and the saved `AT13148` / `SIDM00003` reference. Research snapshot tests also require the files referenced by the frozen manifest. `requirements.lock` is a historical workstation inventory, not a portable install target.

@@ -1,0 +1,1273 @@
+{
+  "SIDM00003": {
+    "name": "M14",
+    "disease": "Melanoma"
+  },
+  "SIDM00023": {
+    "name": "TE-12",
+    "disease": "Esophageal Squamous Cell Carcinoma"
+  },
+  "SIDM00042": {
+    "name": "PL4",
+    "disease": "Pancreatic Adenocarcinoma"
+  },
+  "SIDM00043": {
+    "name": "PCI-4B",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00044": {
+    "name": "PCI-30",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00045": {
+    "name": "HSC-39",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00047": {
+    "name": "EMC-BAC-2",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00049": {
+    "name": "DIFI",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00056": {
+    "name": "K5",
+    "disease": "Well-Differentiated Thyroid Cancer"
+  },
+  "SIDM00064": {
+    "name": "HLE",
+    "disease": "Hepatocellular Carcinoma"
+  },
+  "SIDM00077": {
+    "name": "BICR 10",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00082": {
+    "name": "SK-MEL-2",
+    "disease": "Melanoma"
+  },
+  "SIDM00086": {
+    "name": "RXF393",
+    "disease": "Renal Cell Carcinoma"
+  },
+  "SIDM00091": {
+    "name": "OVCAR-5",
+    "disease": "Ovarian Epithelial Tumor"
+  },
+  "SIDM00094": {
+    "name": "SN12C",
+    "disease": "Renal Cell Carcinoma"
+  },
+  "SIDM00096": {
+    "name": "SR-786",
+    "disease": "Mature T and NK Neoplasms"
+  },
+  "SIDM00098": {
+    "name": "H2731",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00099": {
+    "name": "H2722",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00100": {
+    "name": "H2595",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00101": {
+    "name": "H2591",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00102": {
+    "name": "H2461",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00103": {
+    "name": "H2373",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00104": {
+    "name": "H2369",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00111": {
+    "name": "U-251 MG",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00113": {
+    "name": "TK-10",
+    "disease": "Renal Cell Carcinoma"
+  },
+  "SIDM00114": {
+    "name": "H513",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00118": {
+    "name": "HCC2998",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00120": {
+    "name": "DU 145",
+    "disease": "Prostate Adenocarcinoma"
+  },
+  "SIDM00121": {
+    "name": "CCRF-CEM",
+    "disease": "T-Lymphoblastic Leukemia/Lymphoma"
+  },
+  "SIDM00127": {
+    "name": "JHU-022",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00129": {
+    "name": "G-MEL",
+    "disease": "Melanoma"
+  },
+  "SIDM00136": {
+    "name": "HT-29",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00137": {
+    "name": "NCI-H3122",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00145": {
+    "name": "MOLT-4",
+    "disease": "T-Lymphoblastic Leukemia/Lymphoma"
+  },
+  "SIDM00154": {
+    "name": "H2795",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00156": {
+    "name": "NB7",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00174": {
+    "name": "BB49-HNC",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00176": {
+    "name": "CHSA8926",
+    "disease": "Chondrosarcoma"
+  },
+  "SIDM00180": {
+    "name": "LB996-RCC",
+    "disease": "Renal Cell Carcinoma"
+  },
+  "SIDM00181": {
+    "name": "LB831-BLC",
+    "disease": "Bladder Urothelial Carcinoma"
+  },
+  "SIDM00182": {
+    "name": "LB771-HNC",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00188": {
+    "name": "HA7-RCC",
+    "disease": "Renal Cell Carcinoma"
+  },
+  "SIDM00190": {
+    "name": "CP66-MEL",
+    "disease": "Melanoma"
+  },
+  "SIDM00193": {
+    "name": "SNU-81",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00195": {
+    "name": "EW-24",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00196": {
+    "name": "EW-22",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00197": {
+    "name": "EW-18",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00198": {
+    "name": "EW-16",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00199": {
+    "name": "CS1",
+    "disease": "Chondrosarcoma"
+  },
+  "SIDM00201": {
+    "name": "EW-7",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00202": {
+    "name": "EW-3",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00203": {
+    "name": "EW-11",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00205": {
+    "name": "EW-1",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00211": {
+    "name": "ALL-PO",
+    "disease": "B-Cell Acute Lymphoblastic Leukemia"
+  },
+  "SIDM00214": {
+    "name": "SNU-407",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00216": {
+    "name": "SNU-175",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00218": {
+    "name": "RO82-W-1",
+    "disease": "Well-Differentiated Thyroid Cancer"
+  },
+  "SIDM00224": {
+    "name": "IST-MES1",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00225": {
+    "name": "IST-MEL1",
+    "disease": "Melanoma"
+  },
+  "SIDM00227": {
+    "name": "GI-ME-N",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00230": {
+    "name": "IST-SL2",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00231": {
+    "name": "NCC010",
+    "disease": "Renal Cell Carcinoma"
+  },
+  "SIDM00233": {
+    "name": "ATN-1",
+    "disease": "T-Lymphoblastic Leukemia/Lymphoma"
+  },
+  "SIDM00234": {
+    "name": "TC-YIK",
+    "disease": "Small Cell Carcinoma of the Cervix"
+  },
+  "SIDM00241": {
+    "name": "OCUB-M",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM00242": {
+    "name": "NOS-1",
+    "disease": "Osteosarcoma"
+  },
+  "SIDM00243": {
+    "name": "NEC8",
+    "disease": "Non-Seminomatous Germ Cell Tumor"
+  },
+  "SIDM00244": {
+    "name": "NB69",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00250": {
+    "name": "TE-4",
+    "disease": "Esophageal Squamous Cell Carcinoma"
+  },
+  "SIDM00251": {
+    "name": "TGBC11TKB",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00252": {
+    "name": "TGBC1TKB",
+    "disease": "Intracholecystic Papillary Neoplasm"
+  },
+  "SIDM00256": {
+    "name": "NB14",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00257": {
+    "name": "NB13",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00258": {
+    "name": "NB12",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00259": {
+    "name": "NB10",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00260": {
+    "name": "MKN28",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00261": {
+    "name": "ES8",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00262": {
+    "name": "ES6",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00263": {
+    "name": "ES5",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00264": {
+    "name": "ES4",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00266": {
+    "name": "ES1",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00267": {
+    "name": "TGBC24TKB",
+    "disease": "Intracholecystic Papillary Neoplasm"
+  },
+  "SIDM00269": {
+    "name": "ES7",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00274": {
+    "name": "GCIY",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00276": {
+    "name": "ETK-1",
+    "disease": "Intraductal Papillary Neoplasm of the Bile Duct"
+  },
+  "SIDM00277": {
+    "name": "EOL-1",
+    "disease": "Acute Myeloid Leukemia"
+  },
+  "SIDM00285": {
+    "name": "CHP-134",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00287": {
+    "name": "BALL-1",
+    "disease": "B-Cell Acute Lymphoblastic Leukemia"
+  },
+  "SIDM00289": {
+    "name": "HAL-01",
+    "disease": "B-Cell Acute Lymphoblastic Leukemia"
+  },
+  "SIDM00291": {
+    "name": "HMV-II",
+    "disease": "Mucosal Melanoma of the Vulva/Vagina"
+  },
+  "SIDM00292": {
+    "name": "Lu-165",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00293": {
+    "name": "Lu-139",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00294": {
+    "name": "Lu-135",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00299": {
+    "name": "MFH-ino",
+    "disease": "Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma"
+  },
+  "SIDM00302": {
+    "name": "KGN",
+    "disease": "Sex Cord Stromal Tumor"
+  },
+  "SIDM00308": {
+    "name": "KU812",
+    "disease": "Myeloproliferative Neoplasms"
+  },
+  "SIDM00309": {
+    "name": "H2803",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00310": {
+    "name": "H2804",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00311": {
+    "name": "H2810",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00316": {
+    "name": "YH-13",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00317": {
+    "name": "VMRC-RCZ",
+    "disease": "Renal Cell Carcinoma"
+  },
+  "SIDM00320": {
+    "name": "VMRC-LCD",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00323": {
+    "name": "TK",
+    "disease": "Non-Hodgkin Lymphoma"
+  },
+  "SIDM00324": {
+    "name": "TGW",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00326": {
+    "name": "TE-8",
+    "disease": "Esophageal Squamous Cell Carcinoma"
+  },
+  "SIDM00328": {
+    "name": "TE-6",
+    "disease": "Esophageal Squamous Cell Carcinoma"
+  },
+  "SIDM00332": {
+    "name": "MFM-223",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM00343": {
+    "name": "LN-405",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00346": {
+    "name": "LAMA-84",
+    "disease": "Myeloproliferative Neoplasms"
+  },
+  "SIDM00350": {
+    "name": "SAT",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00351": {
+    "name": "SAS",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00362": {
+    "name": "P32-ISH",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00364": {
+    "name": "P30/OHK",
+    "disease": "B-Cell Acute Lymphoblastic Leukemia"
+  },
+  "SIDM00367": {
+    "name": "SBC-3",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00371": {
+    "name": "SUIT-2",
+    "disease": "Pancreatic Adenocarcinoma"
+  },
+  "SIDM00374": {
+    "name": "SLVL",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00375": {
+    "name": "SKN-3",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00377": {
+    "name": "SKN",
+    "disease": "Uterine Sarcoma/Mesenchymal"
+  },
+  "SIDM00379": {
+    "name": "SK-MG-1",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00381": {
+    "name": "SKG-IIIa",
+    "disease": "Cervical Squamous Cell Carcinoma"
+  },
+  "SIDM00384": {
+    "name": "SCC-3",
+    "disease": "Non-Hodgkin Lymphoma"
+  },
+  "SIDM00388": {
+    "name": "MHH-PREB-1",
+    "disease": "Non-Hodgkin Lymphoma"
+  },
+  "SIDM00389": {
+    "name": "SU-DHL-10",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00393": {
+    "name": "SK-GT-2",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00394": {
+    "name": "SISO",
+    "disease": "Cervical Adenocarcinoma"
+  },
+  "SIDM00406": {
+    "name": "SU-DHL-5",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00407": {
+    "name": "SU-DHL-6",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00410": {
+    "name": "YT",
+    "disease": "Non-Hodgkin Lymphoma"
+  },
+  "SIDM00411": {
+    "name": "YAPC",
+    "disease": "Pancreatic Adenocarcinoma"
+  },
+  "SIDM00412": {
+    "name": "WSU-NHL",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00414": {
+    "name": "VM-CUB1",
+    "disease": "Bladder Urothelial Carcinoma"
+  },
+  "SIDM00416": {
+    "name": "VAL",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00417": {
+    "name": "U266B1",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00418": {
+    "name": "TT2609-C02",
+    "disease": "Well-Differentiated Thyroid Cancer"
+  },
+  "SIDM00420": {
+    "name": "SW-1710",
+    "disease": "Bladder Urothelial Carcinoma"
+  },
+  "SIDM00422": {
+    "name": "SUP-HD1",
+    "disease": "Hodgkin Lymphoma"
+  },
+  "SIDM00424": {
+    "name": "U-698-M",
+    "disease": "Non-Hodgkin Lymphoma"
+  },
+  "SIDM00427": {
+    "name": "RH-1"
+  },
+  "SIDM00438": {
+    "name": "MN-60",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00441": {
+    "name": "ML-2",
+    "disease": "Acute Myeloid Leukemia"
+  },
+  "SIDM00444": {
+    "name": "OAC-M5.1",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00445": {
+    "name": "OACp4C",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00448": {
+    "name": "RC-K8",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00465": {
+    "name": "OVMIU",
+    "disease": "Ovarian Epithelial Tumor"
+  },
+  "SIDM00466": {
+    "name": "OVKATE",
+    "disease": "Ovarian Epithelial Tumor"
+  },
+  "SIDM00472": {
+    "name": "PEO1",
+    "disease": "Ovarian Epithelial Tumor"
+  },
+  "SIDM00482": {
+    "name": "RPMI-8866",
+    "disease": "Myeloproliferative Neoplasms"
+  },
+  "SIDM00483": {
+    "name": "SK-GT-4",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00487": {
+    "name": "CCK-81",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00488": {
+    "name": "CaR-1",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00489": {
+    "name": "Ca9-22",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00490": {
+    "name": "Becker",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00491": {
+    "name": "ASH-3",
+    "disease": "Anaplastic Thyroid Cancer"
+  },
+  "SIDM00496": {
+    "name": "HTC-C3",
+    "disease": "Anaplastic Thyroid Cancer"
+  },
+  "SIDM00498": {
+    "name": "SNU-C5",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00501": {
+    "name": "BICR 78",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00504": {
+    "name": "MOG-G-UVW",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00508": {
+    "name": "COR-L32",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00517": {
+    "name": "H3118",
+    "disease": "Salivary Carcinoma"
+  },
+  "SIDM00519": {
+    "name": "H2869",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00520": {
+    "name": "H2818",
+    "disease": "Pleural Mesothelioma"
+  },
+  "SIDM00527": {
+    "name": "MDST8",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00528": {
+    "name": "MDA-MB-361",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM00530": {
+    "name": "KYAE-1",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00532": {
+    "name": "MOG-G-CCM",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00534": {
+    "name": "HT115",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00535": {
+    "name": "H-EMC-SS",
+    "disease": "Chondrosarcoma"
+  },
+  "SIDM00537": {
+    "name": "GP5d",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00538": {
+    "name": "ESO51",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00539": {
+    "name": "ESO26",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM00540": {
+    "name": "DOK",
+    "disease": "Head and Neck Carcinoma, Other"
+  },
+  "SIDM00541": {
+    "name": "HT-55",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00542": {
+    "name": "D-392MG",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00543": {
+    "name": "GAK",
+    "disease": "Mucosal Melanoma of the Vulva/Vagina"
+  },
+  "SIDM00544": {
+    "name": "GOTO",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00549": {
+    "name": "LC4-1",
+    "disease": "B-Cell Acute Lymphoblastic Leukemia"
+  },
+  "SIDM00550": {
+    "name": "KYSE-50",
+    "disease": "Esophageal Squamous Cell Carcinoma"
+  },
+  "SIDM00551": {
+    "name": "KYSE-220",
+    "disease": "Esophageal Squamous Cell Carcinoma"
+  },
+  "SIDM00553": {
+    "name": "KY821",
+    "disease": "Acute Myeloid Leukemia"
+  },
+  "SIDM00561": {
+    "name": "MLMA",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00562": {
+    "name": "MRK-nu-1",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM00565": {
+    "name": "OSC-20",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00569": {
+    "name": "NY",
+    "disease": "Osteosarcoma"
+  },
+  "SIDM00576": {
+    "name": "NKM-1",
+    "disease": "Acute Myeloid Leukemia"
+  },
+  "SIDM00577": {
+    "name": "NH-12",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00579": {
+    "name": "NB(TU)1-10",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM00583": {
+    "name": "KP-1N",
+    "disease": "Pancreatic Adenocarcinoma"
+  },
+  "SIDM00584": {
+    "name": "HuO-3N1",
+    "disease": "Osteosarcoma"
+  },
+  "SIDM00591": {
+    "name": "HO-1-u-1",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00592": {
+    "name": "HO-1-N-1",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM00596": {
+    "name": "HEC-1",
+    "disease": "Endometrial Carcinoma"
+  },
+  "SIDM00599": {
+    "name": "HuO9",
+    "disease": "Osteosarcoma"
+  },
+  "SIDM00600": {
+    "name": "IHH-4",
+    "disease": "Well-Differentiated Thyroid Cancer"
+  },
+  "SIDM00606": {
+    "name": "KNS-62",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00612": {
+    "name": "KINGS-1",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00621": {
+    "name": "EW-13",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM00623": {
+    "name": "MOT",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00627": {
+    "name": "ME-180",
+    "disease": "Cervical Squamous Cell Carcinoma"
+  },
+  "SIDM00631": {
+    "name": "MDA-MB-330",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM00632": {
+    "name": "IM-9",
+    "disease": "Non-Cancerous"
+  },
+  "SIDM00636": {
+    "name": "MC-CAR",
+    "disease": "Non-Cancerous"
+  },
+  "SIDM00638": {
+    "name": "MS751",
+    "disease": "Cervical Squamous Cell Carcinoma"
+  },
+  "SIDM00642": {
+    "name": "NCI-H1417",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00655": {
+    "name": "NCCIT",
+    "disease": "Non-Seminomatous Germ Cell Tumor"
+  },
+  "SIDM00659": {
+    "name": "M059J",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00668": {
+    "name": "Hs-445",
+    "disease": "Hodgkin Lymphoma"
+  },
+  "SIDM00677": {
+    "name": "LS513",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00679": {
+    "name": "HT-3",
+    "disease": "Cervical Adenocarcinoma"
+  },
+  "SIDM00680": {
+    "name": "LS 180",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00688": {
+    "name": "JSC-1",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00699": {
+    "name": "NCI-H2141",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00700": {
+    "name": "NCI-H2135",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00719": {
+    "name": "NCI-H345",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00721": {
+    "name": "NCI-H250",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00732": {
+    "name": "D-263MG",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM00758": {
+    "name": "NCI-H1993",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00781": {
+    "name": "SNUC2B",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00783": {
+    "name": "HCT 116",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00789": {
+    "name": "HCT-15",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00792": {
+    "name": "NCI-H1688",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00793": {
+    "name": "EB-3",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00808": {
+    "name": "JiyoyeP-2003",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00810": {
+    "name": "A427",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM00813": {
+    "name": "RPMI 6666",
+    "disease": "B-Cell Acute Lymphoblastic Leukemia"
+  },
+  "SIDM00814": {
+    "name": "SW-13",
+    "disease": "Adrenocortical Carcinoma"
+  },
+  "SIDM00817": {
+    "name": "RCC-JW",
+    "disease": "Renal Cell Carcinoma"
+  },
+  "SIDM00826": {
+    "name": "COLO 205",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00832": {
+    "name": "SW948",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00833": {
+    "name": "SW837",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00834": {
+    "name": "SW1463",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00835": {
+    "name": "SW1116",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00837": {
+    "name": "SW48",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00841": {
+    "name": "SW 620",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00842": {
+    "name": "COLO-320-HSR",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00846": {
+    "name": "HeLa",
+    "disease": "Cervical Adenocarcinoma"
+  },
+  "SIDM00859": {
+    "name": "Farage",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00863": {
+    "name": "EB-2",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00864": {
+    "name": "DoTc2 4510",
+    "disease": "Mixed Cervical Carcinoma"
+  },
+  "SIDM00875": {
+    "name": "HCC1806",
+    "disease": "Breast Ductal Carcinoma In Situ"
+  },
+  "SIDM00885": {
+    "name": "HCC1187",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM00889": {
+    "name": "C-33 A",
+    "disease": "Cervical Squamous Cell Carcinoma"
+  },
+  "SIDM00896": {
+    "name": "BC-1",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00900": {
+    "name": "ARH-77",
+    "disease": "Non-Cancerous"
+  },
+  "SIDM00905": {
+    "name": "C-4 I",
+    "disease": "Cervical Squamous Cell Carcinoma"
+  },
+  "SIDM00917": {
+    "name": "CESS",
+    "disease": "Acute Myeloid Leukemia"
+  },
+  "SIDM00923": {
+    "name": "Ca Ski",
+    "disease": "Cervical Squamous Cell Carcinoma"
+  },
+  "SIDM00929": {
+    "name": "CAL-78",
+    "disease": "Chondrosarcoma"
+  },
+  "SIDM00930": {
+    "name": "CAL-72",
+    "disease": "Osteosarcoma"
+  },
+  "SIDM00935": {
+    "name": "CAL-39",
+    "disease": "Squamous Cell Carcinoma of the Vulva/Vagina"
+  },
+  "SIDM00948": {
+    "name": "DG-75",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM00951": {
+    "name": "CTV-1",
+    "disease": "T-Lymphoblastic Leukemia/Lymphoma"
+  },
+  "SIDM00953": {
+    "name": "CPC-N",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM00954": {
+    "name": "COLO 824",
+    "disease": "Breast Neoplasm, NOS"
+  },
+  "SIDM00958": {
+    "name": "CML-T1",
+    "disease": "Myeloproliferative Neoplasms"
+  },
+  "SIDM00960": {
+    "name": "CL-40",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM00962": {
+    "name": "BV-173",
+    "disease": "B-Cell Acute Lymphoblastic Leukemia"
+  },
+  "SIDM00964": {
+    "name": "BPH-1",
+    "disease": "Non-Cancerous"
+  },
+  "SIDM00967": {
+    "name": "OVCA420",
+    "disease": "Ovarian Epithelial Tumor"
+  },
+  "SIDM00968": {
+    "name": "Hey",
+    "disease": "Ovarian Epithelial Tumor"
+  },
+  "SIDM00969": {
+    "name": "DOV13",
+    "disease": "Ovarian Epithelial Tumor"
+  },
+  "SIDM00970": {
+    "name": "DSH1",
+    "disease": "Bladder Urothelial Carcinoma"
+  },
+  "SIDM00971": {
+    "name": "ZR-75-30",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM00973": {
+    "name": "WM793",
+    "disease": "Melanoma"
+  },
+  "SIDM00974": {
+    "name": "WM35",
+    "disease": "Melanoma"
+  },
+  "SIDM00975": {
+    "name": "WM278",
+    "disease": "Melanoma"
+  },
+  "SIDM00976": {
+    "name": "WM1552C",
+    "disease": "Melanoma"
+  },
+  "SIDM01006": {
+    "name": "KARPAS-620",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM01007": {
+    "name": "KARPAS-45",
+    "disease": "T-Lymphoblastic Leukemia/Lymphoma"
+  },
+  "SIDM01011": {
+    "name": "KARPAS-1106P",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM01019": {
+    "name": "KMOE-2",
+    "disease": "Acute Myeloid Leukemia"
+  },
+  "SIDM01041": {
+    "name": "FLO-1",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM01042": {
+    "name": "Evsa-T",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM01047": {
+    "name": "EM-2",
+    "disease": "Myeloproliferative Neoplasms"
+  },
+  "SIDM01050": {
+    "name": "EGI-1",
+    "disease": "Intraductal Papillary Neoplasm of the Bile Duct"
+  },
+  "SIDM01064": {
+    "name": "HDLM-2",
+    "disease": "Hodgkin Lymphoma"
+  },
+  "SIDM01073": {
+    "name": "HC-1",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM01090": {
+    "name": "RKO",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM01092": {
+    "name": "RF-48",
+    "disease": "Non-Hodgkin Lymphoma"
+  },
+  "SIDM01093": {
+    "name": "SIHA",
+    "disease": "Cervical Squamous Cell Carcinoma"
+  },
+  "SIDM01095": {
+    "name": "SJRH-30",
+    "disease": "Rhabdomyosarcoma"
+  },
+  "SIDM01097": {
+    "name": "SK-PN-DW",
+    "disease": "Ewing Sarcoma"
+  },
+  "SIDM01098": {
+    "name": "SK-N-SH",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM01102": {
+    "name": "WIL2-NS",
+    "disease": "Hereditary Spherocytosis"
+  },
+  "SIDM01114": {
+    "name": "PWR-1E",
+    "disease": "Non-Cancerous"
+  },
+  "SIDM01120": {
+    "name": "NCI-H720",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM01122": {
+    "name": "NCI-H661",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM01126": {
+    "name": "NCI-H64",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM01132": {
+    "name": "PFSK-1",
+    "disease": "Embryonal Tumor"
+  },
+  "SIDM01133": {
+    "name": "NCI-H835",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM01140": {
+    "name": "PA-1 [PA1]",
+    "disease": "Ovarian Germ Cell Tumor"
+  },
+  "SIDM01145": {
+    "name": "SNU-16",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM01146": {
+    "name": "SNU-1",
+    "disease": "Esophagogastric Adenocarcinoma"
+  },
+  "SIDM01149": {
+    "name": "NCI-H847",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM01155": {
+    "name": "SW 1088",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM01159": {
+    "name": "SW872",
+    "disease": "Liposarcoma"
+  },
+  "SIDM01160": {
+    "name": "SW 780",
+    "disease": "Bladder Urothelial Carcinoma"
+  },
+  "SIDM01161": {
+    "name": "SW982",
+    "disease": "Synovial Sarcoma"
+  },
+  "SIDM01163": {
+    "name": "SW 1573",
+    "disease": "Non-Small Cell Lung Cancer"
+  },
+  "SIDM01168": {
+    "name": "SW 626",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM01174": {
+    "name": "SW756",
+    "disease": "Cervical Squamous Cell Carcinoma"
+  },
+  "SIDM01175": {
+    "name": "SW684",
+    "disease": "Fibrosarcoma"
+  },
+  "SIDM01179": {
+    "name": "VA-ES-BJ",
+    "disease": "Epithelioid Sarcoma"
+  },
+  "SIDM01183": {
+    "name": "UMC-11",
+    "disease": "Lung Neuroendocrine Tumor"
+  },
+  "SIDM01187": {
+    "name": "UACC-812",
+    "disease": "Invasive Breast Carcinoma"
+  },
+  "SIDM01197": {
+    "name": "SNU-C1",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM01198": {
+    "name": "ST486",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM01205": {
+    "name": "TUR",
+    "disease": "Acute Myeloid Leukemia"
+  },
+  "SIDM01206": {
+    "name": "IMR-5",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM01220": {
+    "name": "LNZTA3WT4",
+    "disease": "Adult-Type Diffuse Glioma"
+  },
+  "SIDM01228": {
+    "name": "CHL-1",
+    "disease": "Melanoma"
+  },
+  "SIDM01229": {
+    "name": "BE2-M17",
+    "disease": "Neuroblastoma"
+  },
+  "SIDM01233": {
+    "name": "C2BBe1",
+    "disease": "Colorectal Adenocarcinoma"
+  },
+  "SIDM01237": {
+    "name": "C3A",
+    "disease": "Hepatoblastoma"
+  },
+  "SIDM01245": {
+    "name": "BE-13",
+    "disease": "T-Lymphoblastic Leukemia/Lymphoma"
+  },
+  "SIDM01247": {
+    "name": "Ramos-2G6-4C10",
+    "disease": "Mature B-Cell Neoplasms"
+  },
+  "SIDM01248": {
+    "name": "CGTH-W-1",
+    "disease": "Head and Neck Squamous Cell Carcinoma"
+  },
+  "SIDM01251": {
+    "name": "H9",
+    "disease": "Mature T and NK Neoplasms"
+  },
+  "SIDM01259": {
+    "name": "GR-ST",
+    "disease": "B-Cell Acute Lymphoblastic Leukemia"
+  }
+}

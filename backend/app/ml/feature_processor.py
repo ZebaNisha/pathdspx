@@ -55,6 +55,16 @@ class FeatureProcessor:
             self.drug_df.index = self.drug_df.index.astype(str)
             self.cell_df = pd.read_parquet(self.cell_store_path)
             self.cell_df.index = self.cell_df.index.astype(str)
+            columns = self.metadata["columns"]
+            for frame, keys, catalog in (
+                (self.drug_df, ("chem", "maccs", "desc", "dg"), "drugs"),
+                (self.cell_df, ("exp", "mut", "cnv"), "cells"),
+            ):
+                expected = [name for key in keys for name in columns[key]]
+                if (not frame.index.is_unique or set(frame.index) != set(self.metadata[catalog])
+                        or not frame.columns.is_unique or set(frame.columns) != set(expected)
+                        or not np.isfinite(frame.to_numpy()).all()):
+                    raise ValueError(f"Feature store does not match {catalog} metadata or contains non-finite values.")
             self.loaded = True
             logger.info(
                 "Loaded feature stores: %d drugs x %d cols, %d cells x %d cols",
@@ -83,10 +93,11 @@ class FeatureProcessor:
         for col in chem_cols:
             names.append(col)
             blocks.append("chem")
-        if config_name in ("C1", "C3"):
+        if config_name in ("C1", "C1a", "C3"):
             for col in maccs_cols:
                 names.append(col)
                 blocks.append("maccs")
+        if config_name in ("C1", "C1b", "C3"):
             for col in desc_cols:
                 names.append(col)
                 blocks.append("desc")
@@ -149,6 +160,8 @@ class FeatureProcessor:
         raw_vals = np.empty(len(feat_names), dtype=np.float64)
         missing_cols: list[str] = []
         overrides = custom_features or {}
+        if overrides.keys() - set(feat_names):
+            raise FeatureValidationError("Custom features contain unknown column names.")
 
         for i, col in enumerate(feat_names):
             if col in overrides:

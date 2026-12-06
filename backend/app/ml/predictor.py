@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import logging
 import math
+import time
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -13,7 +15,9 @@ from app.core.errors import ModelUnavailableError
 from app.ml.explainer import ModelExplainer
 from app.ml.feature_processor import FeatureProcessor
 from app.ml.model_loader import LoadedCheckpoint
-from app.schemas.prediction import PredictionResponse, SensitivityInterpretation
+from app.schemas.prediction import ExplanationPayload, PredictionResponse, SensitivityInterpretation
+
+logger = logging.getLogger("pathdsp.predictor")
 
 
 def build_interpretation(neg_log10_ic50: float, ref_stats: dict[str, float]) -> SensitivityInterpretation:
@@ -82,10 +86,15 @@ class RealPredictor:
             custom_features=custom_features,
         )
 
-        with torch.no_grad():
+        t0 = time.perf_counter()
+        with torch.inference_mode():
             pred_val = float(
                 self.checkpoint.model(torch.from_numpy(assembled.scaled_vector)).item()
             )
+        inference_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        if not math.isfinite(pred_val):
+            raise ModelUnavailableError("Model produced a non-finite prediction.")
+
         ic50_um = float(10.0 ** (-pred_val))
 
         ref_stats = self.feature_processor.metadata.get(
@@ -97,14 +106,30 @@ class RealPredictor:
         )
         interp = build_interpretation(pred_val, ref_stats)
 
-        explanation = self.explainer.explain(
-            model=self.checkpoint.model,
-            raw_vector=assembled.raw_vector,
-            scaled_vector=assembled.scaled_vector,
-            feature_names=assembled.feature_names,
-            block_labels=assembled.block_labels,
-            global_pathways=global_pathways or [],
-        )
+        t1 = time.perf_counter()
+        try:
+            explanation = self.explainer.explain(
+                model=self.checkpoint.model,
+                raw_vector=assembled.raw_vector,
+                scaled_vector=assembled.scaled_vector,
+                feature_names=assembled.feature_names,
+                block_labels=assembled.block_labels,
+                global_pathways=global_pathways or [],
+            )
+        except Exception as exc:
+            logger.warning("Explanation generation failed for %s x %s: %s", drug_id, cell_id, exc)
+            explanation = ExplanationPayload(
+                is_demo=False,
+                status="failed",
+                method="unavailable",
+                error_detail="Explanation generation failed; prediction remains valid.",
+                caveat="Local attribution could not be computed for this request.",
+                block_contributions=[],
+                top_pathways=[],
+                top_features=[],
+                global_top_pathways=global_pathways or [],
+            )
+        explanation_ms = round((time.perf_counter() - t1) * 1000.0, 2)
 
         return PredictionResponse(
             prediction_id=str(uuid4()),
@@ -119,5 +144,7 @@ class RealPredictor:
             ),
             interpretation=interp,
             explanation=explanation,
+            inference_ms=inference_ms,
+            explanation_ms=explanation_ms,
             created_at=datetime.now(timezone.utc).isoformat(),
         )

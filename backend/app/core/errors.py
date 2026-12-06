@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 logger = logging.getLogger("pathdsp.errors")
@@ -36,6 +37,15 @@ class ModelUnavailableError(Exception):
 
 def register_exception_handlers(app: FastAPI) -> None:
     """Register centralized exception handlers on the FastAPI app."""
+
+    @app.exception_handler(RequestValidationError)
+    async def _handle_invalid_request(_: Request, exc: RequestValidationError) -> JSONResponse:
+        # Keep field-level diagnostics without echoing passwords, tokens or NaN input.
+        errors = [
+            {"loc": error["loc"], "type": error["type"], "msg": error["msg"]}
+            for error in exc.errors()
+        ]
+        return JSONResponse(status_code=422, content={"detail": errors})
 
     @app.exception_handler(FeatureValidationError)
     async def _handle_feature_error(_: Request, exc: FeatureValidationError) -> JSONResponse:

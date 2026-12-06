@@ -1,24 +1,61 @@
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pathdsp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the host environment}
+      POSTGRES_DB: pathdsp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pathdsp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    ports:
-      - "8000:8000"
     environment:
-      - PATHDSP_MODEL_MODE=auto
-      - PATHDSP_MODEL_PATH=/app/models/C3_s2_11_f0.pt
-      - PATHDSP_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+      PATHDSP_ENV: production
+      FORWARDED_ALLOW_IPS: "*"
+      PATHDSP_TOKEN_EXPIRE_MINUTES: ${PATHDSP_TOKEN_EXPIRE_MINUTES:-1440}
+      PATHDSP_COOKIE_SAMESITE: ${PATHDSP_COOKIE_SAMESITE:-lax}
+      PATHDSP_AUTH_RATE_LIMIT: ${PATHDSP_AUTH_RATE_LIMIT:-10}
+      PATHDSP_AUTH_RATE_WINDOW: ${PATHDSP_AUTH_RATE_WINDOW:-60}
+      PATHDSP_MODEL_MODE: real
+      PATHDSP_MODEL_PATH: /app/models/C3_s2_11_f0.pt
+      DATABASE_URL: postgresql://pathdsp:${POSTGRES_PASSWORD}@db:5432/pathdsp
+      PATHDSP_JWT_SECRET: ${PATHDSP_JWT_SECRET:?Set PATHDSP_JWT_SECRET}
+      PATHDSP_COOKIE_SECURE: ${PATHDSP_COOKIE_SECURE:-true}
+      PATHDSP_FRONTEND_URL: ${PATHDSP_FRONTEND_URL:-http://localhost:5173}
+      PATHDSP_CORS_ORIGINS: ${PATHDSP_CORS_ORIGINS:-http://localhost:5173}
+      PATHDSP_SMTP_HOST: ${PATHDSP_SMTP_HOST:-}
+      PATHDSP_SMTP_FROM: ${PATHDSP_SMTP_FROM:-}
+      PATHDSP_SMTP_PORT: ${PATHDSP_SMTP_PORT:-587}
+      PATHDSP_SMTP_USER: ${PATHDSP_SMTP_USER:-}
+      PATHDSP_SMTP_PASSWORD: ${PATHDSP_SMTP_PASSWORD:-}
     volumes:
-      - ./results_ex/models:/app/models:ro
+      - type: bind
+        source: ./results_ex/models/C3_s2_11_f0.pt
+        target: /app/models/C3_s2_11_f0.pt
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      db:
+        condition: service_healthy
 
   frontend:
     build:
       context: .
       dockerfile: frontend/Dockerfile
     ports:
-      - "5173:5173"
-    environment:
-      - VITE_API_BASE_URL=http://localhost:8000
+      - "127.0.0.1:${PATHDSP_PORT:-5173}:5173"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:

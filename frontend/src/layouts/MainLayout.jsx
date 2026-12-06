@@ -1,70 +1,95 @@
 import React from "react";
 import { StatusBadge } from "../components/StatusBadge";
-
-const NAV_ITEMS = [
-  { id: "dashboard", label: "Dashboard" },
-  { id: "predict", label: "Drug Sensitivity Prediction" },
-  { id: "results", label: "Prediction Results" },
-  { id: "explainability", label: "Explainability Explorer" },
-  { id: "about", label: "About Project" },
-];
+import { useAuth } from "../hooks/useAuth";
 
 export function MainLayout({
   activePage,
   onNavigate,
   health,
   backendOnline,
-  onRefresh,
   children,
 }) {
-  const currentTitle =
-    NAV_ITEMS.find((item) => item.id === activePage)?.label || "PathDSP";
+  const { user, logout } = useAuth();
+
+  const navItems = [
+    { id: "landing", label: "Home", public: true },
+    { id: "predict", label: "Predict", public: false },
+    { id: "history", label: "History", public: false },
+    { id: "methodology", label: "Methodology", public: true },
+  ];
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div>
-          <h1 className="brand-title">PathDSP</h1>
-          <p className="brand-sub">Pathway-Enriched Drug Sensitivity Workbench</p>
-        </div>
+    <div className="app-root">
+      <header className="top-nav">
+        <div className="top-nav-inner">
+          <button
+            type="button"
+            className="brand-btn"
+            onClick={() => onNavigate("landing")}
+          >
+            <span className="brand-dot" />
+            <span className="brand-name">PathDSP-X</span>
+          </button>
 
-        <nav className="nav-list" aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`nav-btn ${activePage === item.id ? "active" : ""}`}
-              onClick={() => onNavigate(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
+          <nav className="top-nav-links" aria-label="Primary navigation">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`top-nav-link ${activePage === item.id ? "active" : ""}`}
+                onClick={() => onNavigate(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
 
-        <div className="sidebar-footer">
-          <div>Tang &amp; Gottlieb (2021) + PathDSP-X</div>
-          <div style={{ marginTop: "4px" }}>
-            {health ? `Attribution: ${health.attribution_backend}` : "API offline"}
-          </div>
-        </div>
-      </aside>
-
-      <div className="main-area">
-        <header className="topbar">
-          <h2 className="topbar-title">{currentTitle}</h2>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div className="top-nav-right">
             <StatusBadge
               status={health?.model_status || "Demo"}
               online={backendOnline}
             />
-            <button type="button" className="btn btn-secondary" onClick={onRefresh}>
-              Refresh
-            </button>
+            {user ? (
+              <div className="user-menu">
+                <span className="user-pill" title={user.email}>
+                  {user.full_name}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={async () => {
+                    await logout();
+                    onNavigate("landing");
+                  }}
+                >
+                  Log out
+                </button>
+              </div>
+            ) : (
+              <div className="user-menu">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => onNavigate("login")}
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-teal btn-sm"
+                  onClick={() => onNavigate("register")}
+                >
+                  Register
+                </button>
+              </div>
+            )}
           </div>
-        </header>
+        </div>
+      </header>
 
-        <main className="content">{children}</main>
-      </div>
+      <main className={activePage === "landing" ? "" : "page-shell"}>
+        {children}
+      </main>
     </div>
   );
 }

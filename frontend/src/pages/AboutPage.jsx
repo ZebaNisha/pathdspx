@@ -21,7 +21,7 @@ export function AboutPage() {
       <div className="card">
         <h3 className="card-title">The Five Feature Groups</h3>
         <ul>
-          <li><strong>CHEM</strong>: 256-bit Morgan chemical structure fingerprints (augmented with 167 MACCS keys and 176 RDKit 2D descriptors in PathDSP-X).</li>
+          <li><strong>CHEM</strong>: 256-bit Morgan chemical structure fingerprints (augmented with 166 MACCS keys and 177 RDKit 2D descriptors in PathDSP-X).</li>
           <li><strong>DG-Net</strong>: Drug-associated gene network pathway enrichment over 196 PID pathways (expanded via DGIdb and STRING PPI; constant within each drug).</li>
           <li><strong>EXP</strong>: Gene expression ssGSEA normalized enrichment scores across 187 retained PID pathways per cell line.</li>
           <li><strong>MUT-Net</strong>: Co-expression-weighted NetPEA somatic mutation pathway enrichment across 196 pathways.</li>
